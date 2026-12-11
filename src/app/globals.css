@@ -38,6 +38,9 @@
   /* Extra room between the wordmark and the work column so the grid
      shrinks instead of sitting flush against the rail. */
   --spacing-work-gap: 8rem;
+  /* The work grid's share of the screen width: what an 86rem grid takes up
+     on the 2560px-wide monitor the site was designed on. */
+  --width-work-share: 54vw;
   --site-opening-y: 50dvh;
 
   /* UI micro-interactions (hover, toggles, scrubber). */
@@ -101,10 +104,12 @@
 
     .site-work-area {
       box-sizing: border-box;
-      /* No fixed cap: on a wide monitor a cap left the grid small, with the
-         extra width pooling on the left. It now fills beside the rail on any
-         screen, as it does on a laptop. */
-      max-width: calc(100% - var(--spacing-work-gap));
+      /* A share of the screen rather than a fixed size, so every display
+         keeps the proportions the site was designed at on a wide monitor. */
+      max-width: min(
+        var(--width-work-share),
+        calc(100% - var(--spacing-work-gap))
+      );
       margin-left: auto;
       margin-right: 0;
     }
