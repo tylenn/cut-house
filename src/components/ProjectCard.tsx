@@ -61,9 +61,9 @@ export function ProjectCard({
 
   const meta = (
     <div className="pt-1 leading-tight">
-      {/* Phones: title 1px and role 2px under the body size, so the title
-          still leads. Desktop keeps both at the body size. */}
-      <div className="text-[length:calc(var(--text-body)-1px)] uppercase md:text-(length:--text-body)">
+      {/* Capitals read larger than the lowercase roles, so the title sits
+          1px under them: 3px under the body size on phones, 1px on desktop. */}
+      <div className="text-[length:calc(var(--text-body)-3px)] uppercase md:text-[length:calc(var(--text-body)-1px)]">
         {label}
       </div>
       {roles?.length ? (
