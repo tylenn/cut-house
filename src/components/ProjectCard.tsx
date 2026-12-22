@@ -61,9 +61,9 @@ export function ProjectCard({
 
   const meta = (
     <div className="pt-1 leading-tight">
-      {/* Small and grey like the roles: 11px everywhere, darkening with them
-          on hover. */}
-      <div className="text-[length:calc(var(--text-body)-2px)] text-(--color-ink-muted) transition-colors duration-(--duration-fast) group-hover:text-(--color-ink)">
+      {/* Phones: title 1px and role 2px under the body size, so the title
+          still leads. Desktop keeps both at the body size. */}
+      <div className="text-[length:calc(var(--text-body)-1px)] font-semibold md:text-(length:--text-body)">
         {label}
       </div>
       {roles?.length ? (
