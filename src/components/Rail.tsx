@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 
 import { TransitionLink } from "@/components/TransitionLink";
 import { formatSiteTitle } from "@/lib/site-intro";
+import { watchSiteMedia } from "@/lib/site-media";
 import { COPYRIGHT_HOLDER } from "@/lib/site";
 import { Wordmark } from "@/components/Wordmark";
 
@@ -48,6 +49,10 @@ export function Rail({ name }: { name: string }) {
   useEffect(() => {
     router.prefetch("/info");
   }, [router]);
+
+  // The desktop logo fades in with the first row of films; this covers pages
+  // with no films and loads that never finish.
+  useEffect(() => watchSiteMedia(), []);
 
   // Storing *which* page the menu was opened on, rather than a bare boolean,
   // means a navigation closes it for free — no effect resetting state, and so
@@ -165,7 +170,10 @@ export function Rail({ name }: { name: string }) {
         className="site-opening-brand stagger-rail hidden px-(--spacing-edge) md:block"
         style={{ "--i": NAV.length } as React.CSSProperties}
       >
-        <Wordmark name={name} className="site-wordmark-grow" />
+        <Wordmark
+          name={name}
+          className="site-wordmark-reveal md:text-(length:--text-wordmark-desktop)"
+        />
       </div>
 
       <p

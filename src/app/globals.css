@@ -31,6 +31,8 @@
   --text-display--line-height: 1;
   --text-wordmark: 2.1rem;
   --text-wordmark--line-height: 1;
+  /* The desktop rail's logo, half as large again. */
+  --text-wordmark-desktop: calc(var(--text-wordmark) * 1.5);
 
   --spacing-rail: 13rem;
   --spacing-gutter: 2px;
@@ -45,10 +47,6 @@
      86rem grid took up on the 2560px-wide monitor the site was designed on. */
   --width-work-share: 60vw;
   --site-opening-y: 50dvh;
-  /* Desktop logo: grows to this scale shortly after the page appears. */
-  --scale-wordmark-grown: 1.5;
-  --delay-wordmark-grow: 900ms;
-  --duration-wordmark-grow: 1400ms;
 
   /* UI micro-interactions (hover, toggles, scrubber). */
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
@@ -391,35 +389,18 @@ html[data-site-intro="splash"] .site-chrome {
   }
 }
 
-/* The desktop logo grows once per page load and stays grown. It grows from
-   its left edge, so it never crowds the nav above or the grid beside it. The
-   rail is held across navigations, so moving between pages does not replay it.
-   During the opening sequence it is paused, so it grows only once the logo
-   has faded in. */
-@keyframes wordmark-grow {
-  from {
-    scale: 1;
+/* The desktop logo fades in once the first row of films has loaded, so it
+   arrives with the work rather than ahead of it. MediaReady (site-media.ts)
+   sets the attribute, with a fallback for pages without a grid and for slow
+   or failed loads. */
+@media (min-width: 768px) {
+  .site-wordmark-reveal {
+    opacity: 0;
+    transition: opacity var(--duration-reveal-in) var(--ease-reveal);
   }
-  to {
-    scale: var(--scale-wordmark-grown);
-  }
-}
 
-.site-wordmark-grow {
-  transform-origin: left center;
-  animation: wordmark-grow var(--duration-wordmark-grow) var(--ease-reveal) both;
-  animation-delay: var(--delay-wordmark-grow);
-}
-
-html[data-site-intro="splash"] .site-wordmark-grow,
-html[data-site-intro="grid"] .site-wordmark-grow {
-  animation-play-state: paused;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .site-wordmark-grow {
-    animation: none;
-    scale: var(--scale-wordmark-grown);
+  html[data-media-ready] .site-wordmark-reveal {
+    opacity: 1;
   }
 }
 
