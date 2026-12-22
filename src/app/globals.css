@@ -389,21 +389,6 @@ html[data-site-intro="splash"] .site-chrome {
   }
 }
 
-/* The desktop logo fades in once the first row of films has loaded, so it
-   arrives with the work rather than ahead of it. MediaReady (site-media.ts)
-   sets the attribute, with a fallback for pages without a grid and for slow
-   or failed loads. */
-@media (min-width: 768px) {
-  .site-wordmark-reveal {
-    opacity: 0;
-    transition: opacity var(--duration-reveal-in) var(--ease-reveal);
-  }
-
-  html[data-media-ready] .site-wordmark-reveal {
-    opacity: 1;
-  }
-}
-
 .site-opening-tagline {
   position: fixed;
   top: var(--site-opening-y);

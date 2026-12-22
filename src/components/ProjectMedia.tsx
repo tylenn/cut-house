@@ -3,8 +3,6 @@
 import Image from "next/image";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 
-import { registerLeadMedia } from "@/lib/site-media";
-
 type Props = {
   /** Static frame. Always rendered; the loop fades in on top once it arrives. */
   posterUrl: string;
@@ -42,24 +40,6 @@ export function ProjectMedia({
 
   const isVideo = loopUrl ? /\.(mp4|webm)($|\?)/i.test(loopUrl) : false;
   const introSplash = useSiteIntroSplash();
-
-  // The first row holds the desktop logo back until its loops are showing.
-  const settleRef = useRef<(() => void) | null>(null);
-  useEffect(() => {
-    if (!priority || !loopUrl) return;
-    const { settle, cancel } = registerLeadMedia();
-    settleRef.current = settle;
-    return () => {
-      settleRef.current = null;
-      cancel();
-    };
-  }, [priority, loopUrl]);
-
-  const onLoopReady = () => {
-    setReady(true);
-    settleRef.current?.();
-    settleRef.current = null;
-  };
 
   useEffect(() => {
     const frame = frameRef.current;
@@ -123,7 +103,7 @@ export function ProjectMedia({
               preload="metadata"
               autoPlay
               aria-hidden
-              onLoadedData={onLoopReady}
+              onLoadedData={() => setReady(true)}
               className="h-full w-full object-cover transition-transform duration-(--duration-slow) ease-(--ease-out-soft) group-hover:scale-[1.02]"
             />
           ) : (
@@ -135,7 +115,7 @@ export function ProjectMedia({
               // Animated WebP: Next's optimiser would flatten it to one frame.
               unoptimized
               aria-hidden
-              onLoad={onLoopReady}
+              onLoad={() => setReady(true)}
               className="object-cover transition-transform duration-(--duration-slow) ease-(--ease-out-soft) group-hover:scale-[1.02]"
             />
           )}
