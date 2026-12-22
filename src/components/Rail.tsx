@@ -150,12 +150,14 @@ export function Rail({ name }: { name: string }) {
                   ? () => setInfoOrigin(pathname)
                   : undefined
               }
-              className={`stagger-rail -mx-1.5 block w-fit px-1.5 py-0.5 transition-colors duration-(--duration-fast) hover:text-(--color-ink) ${
+              // Capitals in regular weight; the current page is marked by
+              // colour alone, not the bold the mobile menu uses.
+              className={`stagger-rail -mx-1.5 block w-fit px-1.5 py-0.5 uppercase transition-colors duration-(--duration-fast) hover:text-(--color-ink) ${
                 active ? "text-(--color-ink)" : "text-(--color-ink-muted)"
               }`}
               style={{ "--i": index } as React.CSSProperties}
             >
-              <NavLabel label={item.label} active={active} />
+              {item.label}
             </TransitionLink>
           );
         })}
