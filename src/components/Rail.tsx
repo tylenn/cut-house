@@ -165,7 +165,7 @@ export function Rail({ name }: { name: string }) {
         className="site-opening-brand stagger-rail hidden px-(--spacing-edge) md:block"
         style={{ "--i": NAV.length } as React.CSSProperties}
       >
-        <Wordmark name={name} />
+        <Wordmark name={name} className="site-wordmark-grow" />
       </div>
 
       <p
