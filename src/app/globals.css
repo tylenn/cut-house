@@ -15,6 +15,9 @@
   --color-hover: #e8e8e8;
 
   --font-sans: Helvetica, "Helvetica Neue", Arial, sans-serif;
+  /* The logo. "Cut House Wordmark" is the face below; Helvetica wherever it
+     is not available. */
+  --font-wordmark: "Cut House Wordmark", var(--font-sans);
 
   --text-meta: 0.6875rem;
   --text-meta--line-height: 1.4;
@@ -74,6 +77,27 @@
   /* Delay + reveal + a 2100ms hold. */
   --delay-opening-tagline-out: 5500ms;
   --duration-opening-tagline-out: 640ms;
+}
+
+/* Neue Haas Grotesk Display, Regular — for now only from a copy installed on
+   the viewer's own computer (no font file is shipped, as the licence does not
+   cover a public repository). Everyone else falls back to Helvetica. The names
+   cover the Display and Text cuts as their installers usually name them. */
+@font-face {
+  font-family: "Cut House Wordmark";
+  font-weight: 400;
+  font-style: normal;
+  src:
+    local("NHaasGroteskDSPro-55Rg"),
+    local("Neue Haas Grotesk Display Pro 55 Roman"),
+    local("NHaasGroteskDS-55Rg"),
+    local("Neue Haas Grotesk Display 55 Roman"),
+    local("NHaasGroteskTXPro-55Rg"),
+    local("Neue Haas Grotesk Text Pro 55 Roman"),
+    local("Neue Haas Grotesk Display Pro"),
+    local("Neue Haas Grotesk Display"),
+    local("Neue Haas Grotesk Text Pro"),
+    local("Neue Haas Grotesk");
 }
 
 @layer base {
