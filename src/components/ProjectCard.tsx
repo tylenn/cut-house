@@ -61,9 +61,9 @@ export function ProjectCard({
 
   const meta = (
     <div className="pt-1 leading-tight">
-      {/* Small grey capitals over the roles, in the manner of a shop's brand
-          line: 11px everywhere, darkening with the roles on hover. */}
-      <div className="text-[length:calc(var(--text-body)-2px)] text-(--color-ink-muted) uppercase transition-colors duration-(--duration-fast) group-hover:text-(--color-ink)">
+      {/* Small and grey like the roles: 11px everywhere, darkening with them
+          on hover. */}
+      <div className="text-[length:calc(var(--text-body)-2px)] text-(--color-ink-muted) transition-colors duration-(--duration-fast) group-hover:text-(--color-ink)">
         {label}
       </div>
       {roles?.length ? (
