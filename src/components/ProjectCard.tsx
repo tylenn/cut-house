@@ -63,7 +63,7 @@ export function ProjectCard({
     <div className="pt-1 leading-tight">
       {/* Phones: title 1px and role 2px under the body size, so the title
           still leads. Desktop keeps both at the body size. */}
-      <div className="text-[length:calc(var(--text-body)-1px)] font-semibold md:text-(length:--text-body)">
+      <div className="text-[length:calc(var(--text-body)-1px)] uppercase md:text-(length:--text-body)">
         {label}
       </div>
       {roles?.length ? (
