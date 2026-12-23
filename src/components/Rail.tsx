@@ -13,6 +13,9 @@ const NAV = [
   { href: "/info", label: "information" },
 ] as const;
 
+/** Shown in the nav ahead of its page existing; not a link yet. */
+const NAV_SOON = "inquire";
+
 function NavLabel({ label, active }: { label: string; active: boolean }) {
   const transition =
     "col-start-1 row-start-1 transition-opacity duration-(--duration-base) ease-(--ease-out-soft)";
@@ -133,6 +136,12 @@ export function Rail({ name }: { name: string }) {
                 </TransitionLink>
               );
             })}
+            <span
+              className="stagger-rail block w-fit py-0.5"
+              style={{ "--i": NAV.length } as React.CSSProperties}
+            >
+              {NAV_SOON}
+            </span>
           </div>
         </nav>
       </div>
@@ -140,7 +149,7 @@ export function Rail({ name }: { name: string }) {
       {/* Desktop logo, top-left */}
       <div
         className="site-opening-brand stagger-rail hidden px-(--spacing-edge) md:block"
-        style={{ "--i": NAV.length } as React.CSSProperties}
+        style={{ "--i": NAV.length + 1 } as React.CSSProperties}
       >
         <Wordmark name={name} className="md:text-(length:--text-wordmark-desktop)" />
       </div>
@@ -167,11 +176,17 @@ export function Rail({ name }: { name: string }) {
             </TransitionLink>
           );
         })}
+        <span
+          className="stagger-rail -mx-1.5 block w-fit px-1.5 py-0.5 text-(--color-ink-muted)"
+          style={{ "--i": NAV.length } as React.CSSProperties}
+        >
+          {NAV_SOON}
+        </span>
       </nav>
 
       <p
         className="site-chrome-meta stagger-rail absolute right-0 bottom-0 left-0 hidden px-(--spacing-edge) text-(length:--text-meta) whitespace-nowrap text-(--color-ink-faint) md:block"
-        style={{ "--i": NAV.length + 1 } as React.CSSProperties}
+        style={{ "--i": NAV.length + 2 } as React.CSSProperties}
       >
         © {new Date().getFullYear()} {COPYRIGHT_HOLDER}. All rights reserved.
       </p>
