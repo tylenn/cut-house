@@ -165,7 +165,7 @@ export default async function ProjectPage({ params }: Props) {
     <>
       <JsonLd data={projectJsonLd(project, `/work/${slug}`, shareImage)} />
       <RailCaption>
-        <div className="text-(length:--text-caption) leading-(--text-caption--line-height)">
+        <div className="rail-caption-content text-(length:--text-caption) leading-(--text-caption--line-height)">
           {caption("p")}
         </div>
       </RailCaption>

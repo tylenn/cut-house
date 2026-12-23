@@ -76,6 +76,10 @@
   --duration-home-return: 1600ms;
   --duration-page-out: 900ms;
   --duration-page-white-hold: 220ms;
+  /* Project caption beside the nav: credits drop open after the title. */
+  --delay-caption-drop: 500ms;
+  --duration-caption-drop: 1200ms;
+  --stagger-caption-drop: 250ms;
 
   /* One-time intro. */
   --ease-opening: cubic-bezier(0.17, 1, 0.28, 1);
@@ -448,6 +452,49 @@ html[data-site-intro="splash"] .site-chrome {
 
   .project-caption-inline {
     display: none;
+  }
+
+  /* Leaving the page: the caption fades with the film under the cover, rather
+     than vanishing when the route changes. */
+  .rail-caption {
+    transition: opacity var(--duration-page-out) var(--ease-reveal);
+  }
+
+  body:has(.page-transition-cover.is-visible) .rail-caption {
+    opacity: 0;
+  }
+
+  /* Arriving: the title fades in with the page, then the credits and links
+     drop open beneath it, top to bottom. */
+  .rail-caption-content {
+    animation: reveal-in var(--duration-reveal-in) var(--ease-reveal) both;
+  }
+
+  .rail-caption-content > :not(:first-child) {
+    animation: caption-drop var(--duration-caption-drop) var(--ease-reveal) both;
+    animation-delay: var(--delay-caption-drop);
+  }
+
+  .rail-caption-content > :nth-child(n + 3) {
+    animation-delay: calc(var(--delay-caption-drop) + var(--stagger-caption-drop));
+  }
+}
+
+@keyframes caption-drop {
+  from {
+    clip-path: inset(0 0 100% 0);
+    translate: 0 -0.25rem;
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+    translate: 0 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rail-caption-content,
+  .rail-caption-content > * {
+    animation: none;
   }
 }
 
