@@ -29,8 +29,5 @@ export const DEFAULT_DESCRIPTION =
 /** The person behind the work: page author in metadata and in JSON-LD. */
 export const PRINCIPAL = "Tylen";
 
-/**
- * The name against the first row of a project's credits, above collaborators.
- * Kept apart from PRINCIPAL, which must stay a plain person's name.
- */
-export const PRINCIPAL_CREDIT = `${PRINCIPAL} of ${COPYRIGHT_HOLDER}`;
+/** The name against the first row of a project's credits, above collaborators. */
+export const PRINCIPAL_CREDIT = "Tylen Schloss";
