@@ -88,7 +88,7 @@ export default async function ProjectPage({ params }: Props) {
   // server-rendered copy, shown on smaller screens) and in the rail beside the
   // nav on wide ones, where only the first copy is a heading.
   // The title matches the nav's size; the credits and links below stay at the
-  // caption size, stepped in from it.
+  // caption size, stepped in from it on desktop.
   const caption = (Heading: "h1" | "p") => (
     <>
       <Heading className="mb-1 text-(length:--text-body) leading-(--text-body--line-height)">
@@ -97,7 +97,7 @@ export default async function ProjectPage({ params }: Props) {
       </Heading>
 
       {project.roles?.length || project.credits?.length ? (
-        <div className="pl-(--spacing-caption-indent) text-(--color-ink-muted)">
+        <div className="md:pl-(--spacing-caption-indent) text-(--color-ink-muted)">
           {/* His row first, and in full ink: the same role/name shape as
               everyone below, but it is the one the visitor came for.
               Phones set every row full width, role left and name right, with
@@ -143,7 +143,7 @@ export default async function ProjectPage({ params }: Props) {
 
       {links.length ? (
         // One link per line, so a second cut reads as a sibling of the first.
-        <ul className="pl-(--spacing-caption-indent)">
+        <ul className="md:pl-(--spacing-caption-indent)">
           {links.map((link) => (
             <li key={link.key}>
               <a
