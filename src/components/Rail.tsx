@@ -8,13 +8,16 @@ import { formatSiteTitle } from "@/lib/site-intro";
 import { COPYRIGHT_HOLDER } from "@/lib/site";
 import { Wordmark } from "@/components/Wordmark";
 
-const NAV = [
-  { href: "/", label: "projects" },
-  { href: "/info", label: "information" },
-] as const;
+type NavItem =
+  | { href: "/" | "/info"; label: string }
+  /** Shown ahead of its page existing; not a link yet. */
+  | { href: null; label: string };
 
-/** Shown in the nav ahead of its page existing; not a link yet. */
-const NAV_SOON = "inquire";
+const NAV: readonly NavItem[] = [
+  { href: "/", label: "projects" },
+  { href: null, label: "inquire" },
+  { href: "/info", label: "information" },
+];
 
 /**
  * Desktop: wordmark pinned top-left, nav at 50vh in the rail, copyright at the
@@ -100,6 +103,17 @@ export function Rail({ name }: { name: string }) {
         <nav className="overflow-hidden">
           <div className="px-(--spacing-edge) pt-1 pb-4">
             {NAV.map((item, index) => {
+              if (!item.href) {
+                return (
+                  <span
+                    key={item.label}
+                    className="stagger-rail block w-fit py-0.5 text-(--color-ink-muted)"
+                    style={{ "--i": index } as React.CSSProperties}
+                  >
+                    {item.label}
+                  </span>
+                );
+              }
               const active = isActive(item.href);
               return (
                 <TransitionLink
@@ -120,12 +134,6 @@ export function Rail({ name }: { name: string }) {
                 </TransitionLink>
               );
             })}
-            <span
-              className="stagger-rail block w-fit py-0.5 text-(--color-ink-muted)"
-              style={{ "--i": NAV.length } as React.CSSProperties}
-            >
-              {NAV_SOON}
-            </span>
           </div>
         </nav>
       </div>
@@ -133,7 +141,7 @@ export function Rail({ name }: { name: string }) {
       {/* Desktop logo, top-left */}
       <div
         className="site-opening-brand stagger-rail hidden px-(--spacing-edge) md:block"
-        style={{ "--i": NAV.length + 1 } as React.CSSProperties}
+        style={{ "--i": NAV.length } as React.CSSProperties}
       >
         <Wordmark name={name} className="md:text-(length:--text-wordmark-desktop)" />
       </div>
@@ -141,6 +149,17 @@ export function Rail({ name }: { name: string }) {
       {/* Desktop nav, centred down the left edge */}
       <nav className="site-chrome-nav site-rail-nav hidden px-(--spacing-edge) md:block">
         {NAV.map((item, index) => {
+          if (!item.href) {
+            return (
+              <span
+                key={item.label}
+                className="stagger-rail -mx-1.5 block w-fit px-1.5 py-0.5 text-(--color-ink-muted)"
+                style={{ "--i": index } as React.CSSProperties}
+              >
+                {item.label}
+              </span>
+            );
+          }
           const active = isActive(item.href);
           return (
             <TransitionLink
@@ -160,17 +179,11 @@ export function Rail({ name }: { name: string }) {
             </TransitionLink>
           );
         })}
-        <span
-          className="stagger-rail -mx-1.5 block w-fit px-1.5 py-0.5 text-(--color-ink-muted)"
-          style={{ "--i": NAV.length } as React.CSSProperties}
-        >
-          {NAV_SOON}
-        </span>
       </nav>
 
       <p
         className="site-chrome-meta stagger-rail absolute right-0 bottom-0 left-0 hidden px-(--spacing-edge) text-(length:--text-meta) whitespace-nowrap text-(--color-ink-faint) md:block"
-        style={{ "--i": NAV.length + 2 } as React.CSSProperties}
+        style={{ "--i": NAV.length + 1 } as React.CSSProperties}
       >
         © {new Date().getFullYear()} {COPYRIGHT_HOLDER}. All rights reserved.
       </p>
