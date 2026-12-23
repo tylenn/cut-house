@@ -388,6 +388,9 @@ html[data-site-intro="splash"] .site-chrome {
    reach the rail, so smaller screens keep the work column. */
 @media (min-width: 900px) {
   .project-column {
+    /* Clear of the logo: the page starts a step below its bottom edge, so
+       the film reads as under the logo line rather than level with it. */
+    margin-top: calc(var(--text-wordmark-desktop) + 1.5rem);
     width: var(--width-project);
     margin-left: calc(
       50vw - var(--width-project) / 2 -
