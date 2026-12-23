@@ -17,7 +17,7 @@ const NAV = [
 const NAV_SOON = "inquire";
 
 /**
- * Desktop: nav pinned top-left, wordmark at 50vh in the rail, copyright at the
+ * Desktop: wordmark pinned top-left, nav at 50vh in the rail, copyright at the
  * foot.
  *
  * Mobile: the rail collapses to a sticky bar and the nav moves behind a `+`
