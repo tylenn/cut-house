@@ -171,7 +171,7 @@ export default async function ProjectPage({ params }: Props) {
           {caption("p")}
         </div>
       </RailCaption>
-      <ProjectPageStagger>
+      <ProjectPageStagger filmRatio={playbackId ? (aspectRatio ?? 16 / 9) : undefined}>
         <div
           className={portraitWidth ? "md:mx-auto md:w-(--portrait-width)" : undefined}
           style={

@@ -404,9 +404,18 @@ html[data-site-intro="splash"] .site-chrome {
    reach the rail, so smaller screens keep the work column. */
 @media (min-width: 900px) {
   .project-column {
-    /* Clear of the logo: the page starts a step below its bottom edge, so
-       the film reads as under the logo line rather than level with it. */
-    margin-top: calc(var(--text-wordmark-desktop) + 1.5rem);
+    /* The film's centre sits level with the nav (and the caption beside it),
+       half way down the screen; main's own top padding is taken off. Its
+       height is the column width over its ratio, or 85% of the screen for a
+       vertical film. A film too tall to centre starts clear of the logo. */
+    --film-height: min(
+      var(--width-project) / var(--film-ratio, 1.7778),
+      85dvh
+    );
+    margin-top: max(
+      calc(var(--text-wordmark-desktop) + 1.5rem),
+      var(--site-opening-y) - 1.375rem - var(--film-height) / 2
+    );
     width: var(--width-project);
     margin-left: calc(
       50vw - var(--width-project) / 2 -
