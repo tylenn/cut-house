@@ -87,15 +87,17 @@ export default async function ProjectPage({ params }: Props) {
   // caption reads as a single block. It is drawn twice: under the film (the
   // server-rendered copy, shown on smaller screens) and in the rail beside the
   // nav on wide ones, where only the first copy is a heading.
+  // The title matches the nav's size; the credits and links below stay at the
+  // caption size, stepped in from it.
   const caption = (Heading: "h1" | "p") => (
     <>
-      <Heading>
+      <Heading className="text-(length:--text-body) leading-(--text-body--line-height)">
         {project.title}
         {project.client ? ` — ${project.client}` : null}
       </Heading>
 
       {project.roles?.length || project.credits?.length ? (
-        <div className="text-(--color-ink-muted)">
+        <div className="pl-(--spacing-caption-indent) text-(--color-ink-muted)">
           {/* His row first, and in full ink: the same role/name shape as
               everyone below, but it is the one the visitor came for.
               Phones set every row full width, role left and name right, with
@@ -141,7 +143,7 @@ export default async function ProjectPage({ params }: Props) {
 
       {links.length ? (
         // One link per line, so a second cut reads as a sibling of the first.
-        <ul>
+        <ul className="pl-(--spacing-caption-indent)">
           {links.map((link) => (
             <li key={link.key}>
               <a
