@@ -91,7 +91,7 @@ export default async function ProjectPage({ params }: Props) {
   // caption size, stepped in from it.
   const caption = (Heading: "h1" | "p") => (
     <>
-      <Heading className="text-(length:--text-body) leading-(--text-body--line-height)">
+      <Heading className="mb-1 text-(length:--text-body) leading-(--text-body--line-height)">
         {project.title}
         {project.client ? ` — ${project.client}` : null}
       </Heading>
