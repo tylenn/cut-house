@@ -121,17 +121,16 @@ export default async function ProjectPage({ params }: Props) {
           </div>
         ) : null}
 
-      <header className="pt-2">
-        {/* Phones: 5px under the title size and in the credits' grey, so it
-            sits below the wordmark. Desktop keeps the full title in ink. */}
-        <h1 className="text-[length:calc(var(--text-title)-5px)] leading-(--text-title--line-height) font-semibold text-(--color-ink-muted) md:text-(length:--text-title) md:text-(--color-ink)">
+      {/* Title, credits and links share one size, weight and line spacing, so
+          the caption reads as a single block under the film. */}
+      <header className="pt-2 text-(length:--text-caption) leading-(--text-caption--line-height)">
+        <h1>
           {project.title}
           {project.client ? ` — ${project.client}` : null}
         </h1>
 
         {project.roles?.length || project.credits?.length ? (
-          // Phones: 2px smaller and 2px closer to the title than desktop.
-          <div className="mt-2.5 text-[length:calc(var(--text-body)-2px)] text-(--color-ink-muted) md:mt-3 md:text-(length:--text-body)">
+          <div className="text-(--color-ink-muted)">
             {/* His row first, and in full ink: the same role/name shape as
                 everyone below, but it is the one the visitor came for.
                 Phones set every row full width, role left and name right, with
@@ -148,7 +147,7 @@ export default async function ProjectPage({ params }: Props) {
             ) : null}
 
             {project.credits?.length ? (
-              <dl className={project.roles?.length ? "mt-3 md:max-w-[230px]" : "md:max-w-[230px]"}>
+              <dl className="md:max-w-[230px]">
                 {project.credits.map((entry) => (
                   <div key={entry._key} className="flex items-start justify-between gap-6 md:justify-start">
                     {/* The role keeps its width; a name too long for the row
@@ -177,16 +176,16 @@ export default async function ProjectPage({ params }: Props) {
 
         {links.length ? (
           // One link per line, so a second cut reads as a sibling of the first.
-          <ul className="mt-3">
+          <ul>
             {links.map((link) => (
               <li key={link.key}>
                 <a
                   href={link.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  // Phones match the credits' size; bold rather than underlined.
-                  // On desktop it fades to grey on hover.
-                  className="inline-block text-[length:calc(var(--text-body)-2px)] font-semibold transition-colors duration-(--duration-fast) md:text-(length:--text-body) md:hover:text-(--color-ink-muted)"
+                  // Regular weight like the rest of the caption; on desktop it
+                  // fades to grey on hover.
+                  className="inline-block transition-colors duration-(--duration-fast) md:hover:text-(--color-ink-muted)"
                 >
                   {link.label?.trim() || "View the campaign"}
                 </a>

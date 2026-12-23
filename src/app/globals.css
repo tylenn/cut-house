@@ -25,14 +25,17 @@
   --text-body--line-height: 1.55;
   --text-opening-tagline: calc(var(--text-body) + 2pt);
   --text-opening-tagline--line-height: 1.55;
+  /* A project page's caption under the film: title, credits and links. */
+  --text-caption: 0.71875rem;
+  --text-caption--line-height: 1.55;
   --text-title: 1.125rem;
   --text-title--line-height: 1.25;
   --text-display: 2.75rem;
   --text-display--line-height: 1;
   --text-wordmark: 2.1rem;
   --text-wordmark--line-height: 1;
-  /* The desktop rail's logo, half as large again. */
-  --text-wordmark-desktop: calc(var(--text-wordmark) * 1.5);
+  /* The desktop rail's logo, a quarter as large again. */
+  --text-wordmark-desktop: calc(var(--text-wordmark) * 1.25);
 
   --spacing-rail: 13rem;
   --spacing-gutter: 2px;
@@ -46,6 +49,8 @@
   /* The work grid's share of the screen width, a little over what the old
      86rem grid took up on the 2560px-wide monitor the site was designed on. */
   --width-work-share: 60vw;
+  /* A project page's column on desktop, centred on the screen. */
+  --width-project: 50vw;
   --site-opening-y: 50dvh;
 
   /* UI micro-interactions (hover, toggles, scrubber). */
@@ -379,8 +384,34 @@ html[data-site-intro="splash"] .site-chrome {
   overflow: visible;
 }
 
+/* Project pages: the film and everything under it sit centred on the screen,
+   not in the right-hand work column. The work column's left edge is
+   100vw - min(share, 100vw - rail - gap), so the margin below moves the
+   column from there to the screen's centre. Below 900px the column would
+   reach the rail, so smaller screens keep the work column. */
+@media (min-width: 900px) {
+  .project-column {
+    /* Clear of the logo: the page starts a step below its bottom edge, so
+       the film reads as under the logo line rather than level with it. */
+    margin-top: calc(var(--text-wordmark-desktop) + 1.5rem);
+    width: var(--width-project);
+    margin-left: calc(
+      50vw - var(--width-project) / 2 -
+        (
+          100vw -
+            min(
+              var(--width-work-share),
+              100vw - var(--spacing-rail) - var(--spacing-work-gap)
+            )
+        )
+    );
+  }
+}
+
+/* Desktop rail: the logo sits top-left and the nav is centred down the left
+   edge, level with the opening tagline. */
 @media (min-width: 768px) {
-  .site-opening-brand {
+  .site-rail-nav {
     position: absolute;
     top: var(--site-opening-y);
     right: 0;
