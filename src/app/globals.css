@@ -379,8 +379,10 @@ html[data-site-intro="splash"] .site-chrome {
   overflow: visible;
 }
 
+/* Desktop rail: the logo sits top-left and the nav is centred down the left
+   edge, level with the opening tagline. */
 @media (min-width: 768px) {
-  .site-opening-brand {
+  .site-rail-nav {
     position: absolute;
     top: var(--site-opening-y);
     right: 0;

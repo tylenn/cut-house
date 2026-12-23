@@ -137,8 +137,16 @@ export function Rail({ name }: { name: string }) {
         </nav>
       </div>
 
-      {/* Desktop nav */}
-      <nav className="site-chrome-nav hidden px-(--spacing-edge) md:block">
+      {/* Desktop logo, top-left */}
+      <div
+        className="site-opening-brand stagger-rail hidden px-(--spacing-edge) md:block"
+        style={{ "--i": NAV.length } as React.CSSProperties}
+      >
+        <Wordmark name={name} className="md:text-(length:--text-wordmark-desktop)" />
+      </div>
+
+      {/* Desktop nav, centred down the left edge */}
+      <nav className="site-chrome-nav site-rail-nav hidden px-(--spacing-edge) md:block">
         {NAV.map((item, index) => {
           const active = isActive(item.href);
           return (
@@ -160,13 +168,6 @@ export function Rail({ name }: { name: string }) {
           );
         })}
       </nav>
-
-      <div
-        className="site-opening-brand stagger-rail hidden px-(--spacing-edge) md:block"
-        style={{ "--i": NAV.length } as React.CSSProperties}
-      >
-        <Wordmark name={name} className="md:text-(length:--text-wordmark-desktop)" />
-      </div>
 
       <p
         className="site-chrome-meta stagger-rail absolute right-0 bottom-0 left-0 hidden px-(--spacing-edge) text-(length:--text-meta) whitespace-nowrap text-(--color-ink-faint) md:block"
