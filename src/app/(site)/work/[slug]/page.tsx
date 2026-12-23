@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/JsonLd";
 import { PortableText } from "@/components/PortableText";
 import { ProjectPageStagger } from "@/components/ProjectPageStagger";
+import { RailCaption } from "@/components/RailCaption";
 import { pageMetadata, projectJsonLd, projectShareImageUrl } from "@/lib/seo";
 import { PRINCIPAL_CREDIT } from "@/lib/site";
 import { SanityImage } from "@/components/SanityImage";
@@ -82,10 +83,95 @@ export default async function ProjectPage({ params }: Props) {
   // column's. Phones keep the full width.
   const portraitWidth = playbackId ? portraitFrameWidth(aspectRatio) : undefined;
 
+  // Title, credits and links share one size, weight and line spacing, so the
+  // caption reads as a single block. It is drawn twice: under the film (the
+  // server-rendered copy, shown on smaller screens) and in the rail beside the
+  // nav on wide ones, where only the first copy is a heading.
+  // The title matches the nav's size; the credits and links below stay at the
+  // caption size, stepped in from it on desktop.
+  const caption = (Heading: "h1" | "p") => (
+    <>
+      <Heading className="mb-1 text-(length:--text-body) leading-(--text-body--line-height)">
+        {project.title}
+        {project.client ? ` — ${project.client}` : null}
+      </Heading>
+
+      {project.roles?.length || project.credits?.length ? (
+        <div className="md:pl-(--spacing-caption-indent) text-(--color-ink-muted)">
+          {/* His row first, and in full ink: the same role/name shape as
+              everyone below, but it is the one the visitor came for.
+              Phones set every row full width, role left and name right, with
+              every name in ink. */}
+          {project.roles?.length ? (
+            <dl>
+              <div className="flex items-start justify-between gap-6 md:justify-start">
+                <dt className="min-w-0">{project.roles.join(", ")}</dt>
+                <dd className="shrink-0 whitespace-nowrap text-right text-(--color-ink)">
+                  {PRINCIPAL_CREDIT}
+                </dd>
+              </div>
+            </dl>
+          ) : null}
+
+          {project.credits?.length ? (
+            <dl className="md:max-w-[230px]">
+              {project.credits.map((entry) => (
+                <div key={entry._key} className="flex items-start justify-between gap-6 md:justify-start">
+                  {/* The role keeps its width; a name too long for the row
+                      wraps under itself rather than running over the role. */}
+                  <dt className="shrink-0">{entry.role}</dt>
+                  <dd className="min-w-0 text-right text-(--color-ink) md:text-left">
+                    {entry.url ? (
+                      <a
+                        href={entry.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="transition-colors duration-(--duration-fast) hover:text-(--color-ink)"
+                      >
+                        {entry.name}
+                      </a>
+                    ) : (
+                      entry.name
+                    )}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          ) : null}
+        </div>
+      ) : null}
+
+      {links.length ? (
+        // One link per line, so a second cut reads as a sibling of the first.
+        <ul className="md:pl-(--spacing-caption-indent)">
+          {links.map((link) => (
+            <li key={link.key}>
+              <a
+                href={link.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                // Regular weight like the rest of the caption, underlined so it
+                // reads as a link; on desktop it fades to grey on hover.
+                className="inline-block underline underline-offset-2 transition-colors duration-(--duration-fast) md:hover:text-(--color-ink-muted)"
+              >
+                {link.label?.trim() || "View the campaign"}
+              </a>
+            </li>
+          ))}
+        </ul>
+      ) : null}
+    </>
+  );
+
   return (
     <>
       <JsonLd data={projectJsonLd(project, `/work/${slug}`, shareImage)} />
-      <ProjectPageStagger>
+      <RailCaption>
+        <div className="rail-caption-content text-(length:--text-caption) leading-(--text-caption--line-height)">
+          {caption("p")}
+        </div>
+      </RailCaption>
+      <ProjectPageStagger filmRatio={playbackId ? (aspectRatio ?? 16 / 9) : undefined}>
         <div
           className={portraitWidth ? "md:mx-auto md:w-(--portrait-width)" : undefined}
           style={
@@ -121,78 +207,8 @@ export default async function ProjectPage({ params }: Props) {
           </div>
         ) : null}
 
-      {/* Title, credits and links share one size, weight and line spacing, so
-          the caption reads as a single block under the film. */}
-      <header className="pt-2 text-(length:--text-caption) leading-(--text-caption--line-height)">
-        <h1>
-          {project.title}
-          {project.client ? ` — ${project.client}` : null}
-        </h1>
-
-        {project.roles?.length || project.credits?.length ? (
-          <div className="text-(--color-ink-muted)">
-            {/* His row first, and in full ink: the same role/name shape as
-                everyone below, but it is the one the visitor came for.
-                Phones set every row full width, role left and name right, with
-                every name in ink. */}
-            {project.roles?.length ? (
-              <dl>
-                <div className="flex items-start justify-between gap-6 md:justify-start">
-                  <dt className="min-w-0">{project.roles.join(", ")}</dt>
-                  <dd className="shrink-0 whitespace-nowrap text-right text-(--color-ink)">
-                    {PRINCIPAL_CREDIT}
-                  </dd>
-                </div>
-              </dl>
-            ) : null}
-
-            {project.credits?.length ? (
-              <dl className="md:max-w-[230px]">
-                {project.credits.map((entry) => (
-                  <div key={entry._key} className="flex items-start justify-between gap-6 md:justify-start">
-                    {/* The role keeps its width; a name too long for the row
-                        wraps under itself rather than running over the role. */}
-                    <dt className="shrink-0">{entry.role}</dt>
-                    <dd className="min-w-0 text-right text-(--color-ink) md:text-left">
-                      {entry.url ? (
-                        <a
-                          href={entry.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="transition-colors duration-(--duration-fast) hover:text-(--color-ink)"
-                        >
-                          {entry.name}
-                        </a>
-                      ) : (
-                        entry.name
-                      )}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
-            ) : null}
-          </div>
-        ) : null}
-
-        {links.length ? (
-          // One link per line, so a second cut reads as a sibling of the first.
-          <ul>
-            {links.map((link) => (
-              <li key={link.key}>
-                <a
-                  href={link.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  // Regular weight like the rest of the caption; on desktop it
-                  // fades to grey on hover.
-                  className="inline-block transition-colors duration-(--duration-fast) md:hover:text-(--color-ink-muted)"
-                >
-                  {link.label?.trim() || "View the campaign"}
-                </a>
-              </li>
-            ))}
-          </ul>
-        ) : null}
+      <header className="project-caption-inline pt-2 text-(length:--text-caption) leading-(--text-caption--line-height)">
+        {caption("h1")}
       </header>
         </div>
 

@@ -28,6 +28,8 @@
   /* A project page's caption under the film: title, credits and links. */
   --text-caption: 0.71875rem;
   --text-caption--line-height: 1.55;
+  /* How far the credits and links step in from the caption's title. */
+  --spacing-caption-indent: 0.75rem;
   --text-title: 1.125rem;
   --text-title--line-height: 1.25;
   --text-display: 2.75rem;
@@ -51,6 +53,13 @@
   --width-work-share: 60vw;
   /* A project page's column on desktop, centred on the screen. */
   --width-project: 50vw;
+  /* Project captions beside the nav on wide screens: the nav's own column,
+     the gap after it, and the caption column, which grows with the screen. */
+  --width-nav-col: 7rem;
+  --spacing-caption-gap: 1.5rem;
+  --width-rail-caption: clamp(13rem, 16vw, 18rem);
+  /* Clear space kept between the caption column and the film. */
+  --spacing-caption-film: 2.5rem;
   --site-opening-y: 50dvh;
 
   /* UI micro-interactions (hover, toggles, scrubber). */
@@ -69,6 +78,10 @@
   --duration-home-return: 1600ms;
   --duration-page-out: 900ms;
   --duration-page-white-hold: 220ms;
+  /* Project caption beside the nav: credits drop open after the title. */
+  --delay-caption-drop: 500ms;
+  --duration-caption-drop: 1200ms;
+  --stagger-caption-drop: 250ms;
 
   /* One-time intro. */
   --ease-opening: cubic-bezier(0.17, 1, 0.28, 1);
@@ -391,9 +404,18 @@ html[data-site-intro="splash"] .site-chrome {
    reach the rail, so smaller screens keep the work column. */
 @media (min-width: 900px) {
   .project-column {
-    /* Clear of the logo: the page starts a step below its bottom edge, so
-       the film reads as under the logo line rather than level with it. */
-    margin-top: calc(var(--text-wordmark-desktop) + 1.5rem);
+    /* The film's centre sits level with the nav (and the caption beside it),
+       half way down the screen; main's own top padding is taken off. Its
+       height is the column width over its ratio, or 85% of the screen for a
+       vertical film. A film too tall to centre starts clear of the logo. */
+    --film-height: min(
+      var(--width-project) / var(--film-ratio, 1.7778),
+      85dvh
+    );
+    margin-top: max(
+      calc(var(--text-wordmark-desktop) + 1.5rem),
+      var(--site-opening-y) - 1.375rem - var(--film-height) / 2
+    );
     width: var(--width-project);
     margin-left: calc(
       50vw - var(--width-project) / 2 -
@@ -405,6 +427,85 @@ html[data-site-intro="splash"] .site-chrome {
             )
         )
     );
+  }
+}
+
+/* Wide screens: a project's title and credits leave the page for a column
+   beside the nav, and the film narrows as needed to stay centred and clear of
+   it. Below 1200px the film would get too small, so the caption stays under
+   it there. */
+.rail-caption {
+  display: none;
+}
+
+@media (min-width: 1200px) {
+  :root {
+    --caption-end: calc(
+      var(--spacing-edge) + var(--width-nav-col) + var(--spacing-caption-gap) +
+        var(--width-rail-caption)
+    );
+    --width-project: min(
+      50vw,
+      100vw - 2 * (var(--caption-end) + var(--spacing-caption-film))
+    );
+  }
+
+  .rail-caption {
+    display: block;
+    position: absolute;
+    /* Level with "projects": the nav items carry py-0.5. */
+    top: 0.125rem;
+    left: calc(
+      var(--spacing-edge) + var(--width-nav-col) + var(--spacing-caption-gap)
+    );
+    width: var(--width-rail-caption);
+  }
+
+  .project-caption-inline {
+    display: none;
+  }
+
+  /* Leaving the page: the caption fades with the film under the cover, rather
+     than vanishing when the route changes. */
+  .rail-caption {
+    transition: opacity var(--duration-page-out) var(--ease-reveal);
+  }
+
+  body:has(.page-transition-cover.is-visible) .rail-caption {
+    opacity: 0;
+  }
+
+  /* Arriving: the title fades in with the page, then the credits and links
+     drop open beneath it, top to bottom. */
+  .rail-caption-content {
+    animation: reveal-in var(--duration-reveal-in) var(--ease-reveal) both;
+  }
+
+  .rail-caption-content > :not(:first-child) {
+    animation: caption-drop var(--duration-caption-drop) var(--ease-reveal) both;
+    animation-delay: var(--delay-caption-drop);
+  }
+
+  .rail-caption-content > :nth-child(n + 3) {
+    animation-delay: calc(var(--delay-caption-drop) + var(--stagger-caption-drop));
+  }
+}
+
+@keyframes caption-drop {
+  from {
+    clip-path: inset(0 0 100% 0);
+    translate: 0 -0.25rem;
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+    translate: 0 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rail-caption-content,
+  .rail-caption-content > * {
+    animation: none;
   }
 }
 
