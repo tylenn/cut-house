@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import { TransitionLink } from "@/components/TransitionLink";
 import { formatSiteTitle } from "@/lib/site-intro";
 import { COPYRIGHT_HOLDER } from "@/lib/site";
+import { RAIL_CAPTION_ID } from "@/components/RailCaption";
 import { Wordmark } from "@/components/Wordmark";
 
 type NavItem =
@@ -179,6 +180,9 @@ export function Rail({ name }: { name: string }) {
             </TransitionLink>
           );
         })}
+        {/* A project page's title and credits, beside the nav on wide
+            screens. Filled by the page through RailCaption. */}
+        <div id={RAIL_CAPTION_ID} className="rail-caption" />
       </nav>
 
       <p

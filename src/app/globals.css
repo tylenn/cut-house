@@ -51,6 +51,13 @@
   --width-work-share: 60vw;
   /* A project page's column on desktop, centred on the screen. */
   --width-project: 50vw;
+  /* Project captions beside the nav on wide screens: the nav's own column,
+     the gap after it, and the caption column, which grows with the screen. */
+  --width-nav-col: 7rem;
+  --spacing-caption-gap: 1.5rem;
+  --width-rail-caption: clamp(13rem, 16vw, 18rem);
+  /* Clear space kept between the caption column and the film. */
+  --spacing-caption-film: 2.5rem;
   --site-opening-y: 50dvh;
 
   /* UI micro-interactions (hover, toggles, scrubber). */
@@ -405,6 +412,42 @@ html[data-site-intro="splash"] .site-chrome {
             )
         )
     );
+  }
+}
+
+/* Wide screens: a project's title and credits leave the page for a column
+   beside the nav, and the film narrows as needed to stay centred and clear of
+   it. Below 1200px the film would get too small, so the caption stays under
+   it there. */
+.rail-caption {
+  display: none;
+}
+
+@media (min-width: 1200px) {
+  :root {
+    --caption-end: calc(
+      var(--spacing-edge) + var(--width-nav-col) + var(--spacing-caption-gap) +
+        var(--width-rail-caption)
+    );
+    --width-project: min(
+      50vw,
+      100vw - 2 * (var(--caption-end) + var(--spacing-caption-film))
+    );
+  }
+
+  .rail-caption {
+    display: block;
+    position: absolute;
+    /* Level with "projects": the nav items carry py-0.5. */
+    top: 0.125rem;
+    left: calc(
+      var(--spacing-edge) + var(--width-nav-col) + var(--spacing-caption-gap)
+    );
+    width: var(--width-rail-caption);
+  }
+
+  .project-caption-inline {
+    display: none;
   }
 }
 
