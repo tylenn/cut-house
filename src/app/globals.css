@@ -46,6 +46,8 @@
   /* The work grid's share of the screen width, a little over what the old
      86rem grid took up on the 2560px-wide monitor the site was designed on. */
   --width-work-share: 60vw;
+  /* A project page's column on desktop, centred on the screen. */
+  --width-project: 50vw;
   --site-opening-y: 50dvh;
 
   /* UI micro-interactions (hover, toggles, scrubber). */
@@ -377,6 +379,27 @@ html[data-site-intro="splash"] .site-chrome {
 
 .site-opening-brand {
   overflow: visible;
+}
+
+/* Project pages: the film and everything under it sit centred on the screen,
+   not in the right-hand work column. The work column's left edge is
+   100vw - min(share, 100vw - rail - gap), so the margin below moves the
+   column from there to the screen's centre. Below 900px the column would
+   reach the rail, so smaller screens keep the work column. */
+@media (min-width: 900px) {
+  .project-column {
+    width: var(--width-project);
+    margin-left: calc(
+      50vw - var(--width-project) / 2 -
+        (
+          100vw -
+            min(
+              var(--width-work-share),
+              100vw - var(--spacing-rail) - var(--spacing-work-gap)
+            )
+        )
+    );
+  }
 }
 
 /* Desktop rail: the logo sits top-left and the nav is centred down the left
