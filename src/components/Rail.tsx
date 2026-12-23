@@ -16,25 +16,6 @@ const NAV = [
 /** Shown in the nav ahead of its page existing; not a link yet. */
 const NAV_SOON = "inquire";
 
-function NavLabel({ label, active }: { label: string; active: boolean }) {
-  const transition =
-    "col-start-1 row-start-1 transition-opacity duration-(--duration-base) ease-(--ease-out-soft)";
-
-  return (
-    <span className="grid">
-      <span className={`${transition} ${active ? "opacity-0" : "opacity-100"}`}>
-        {label}
-      </span>
-      <span
-        aria-hidden
-        className={`${transition} font-semibold ${active ? "opacity-100" : "opacity-0"}`}
-      >
-        {label}
-      </span>
-    </span>
-  );
-}
-
 /**
  * Desktop: nav pinned top-left, wordmark at 50vh in the rail, copyright at the
  * foot.
@@ -129,15 +110,18 @@ export function Rail({ name }: { name: string }) {
                       ? () => setInfoOrigin(pathname)
                       : undefined
                   }
-                  className="stagger-rail block w-fit py-0.5"
+                  // The current page reads in black, the rest in grey; no bold.
+                  className={`stagger-rail block w-fit py-0.5 transition-colors duration-(--duration-fast) ${
+                    active ? "text-(--color-ink)" : "text-(--color-ink-muted)"
+                  }`}
                   style={{ "--i": index } as React.CSSProperties}
                 >
-                  <NavLabel label={item.label} active={active} />
+                  {item.label}
                 </TransitionLink>
               );
             })}
             <span
-              className="stagger-rail block w-fit py-0.5"
+              className="stagger-rail block w-fit py-0.5 text-(--color-ink-muted)"
               style={{ "--i": NAV.length } as React.CSSProperties}
             >
               {NAV_SOON}
@@ -172,7 +156,7 @@ export function Rail({ name }: { name: string }) {
               }`}
               style={{ "--i": index } as React.CSSProperties}
             >
-              <NavLabel label={item.label} active={active} />
+              {item.label}
             </TransitionLink>
           );
         })}
