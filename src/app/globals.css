@@ -36,6 +36,8 @@
 
   --spacing-rail: 13rem;
   --spacing-gutter: 2px;
+  /* How far the current page steps in from the nav's margin. */
+  --spacing-nav-indent: 0.625rem;
   /* Space between grid tiles. Tighter than body copy, still a step off the hairline gutter. */
   --spacing-grid: 0.25rem;
   /* Desktop edge. Mobile tightens this in the base layer. */
