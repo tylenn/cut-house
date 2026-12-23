@@ -110,12 +110,9 @@ export function Rail({ name }: { name: string }) {
                       ? () => setInfoOrigin(pathname)
                       : undefined
                   }
-                  // The current page reads in black and steps in to the right;
-                  // the rest stay grey at the margin. No bold.
-                  className={`stagger-rail block w-fit py-0.5 transition-[color,translate] duration-(--duration-base) ease-(--ease-out-soft) motion-reduce:transition-none ${
-                    active
-                      ? "translate-x-(--spacing-nav-indent) text-(--color-ink)"
-                      : "text-(--color-ink-muted)"
+                  // The current page reads in black, the rest in grey; no bold.
+                  className={`stagger-rail block w-fit py-0.5 transition-colors duration-(--duration-fast) ${
+                    active ? "text-(--color-ink)" : "text-(--color-ink-muted)"
                   }`}
                   style={{ "--i": index } as React.CSSProperties}
                 >
@@ -154,11 +151,8 @@ export function Rail({ name }: { name: string }) {
                   ? () => setInfoOrigin(pathname)
                   : undefined
               }
-              // The current page reads in black and steps in to the right.
-              className={`stagger-rail -mx-1.5 block w-fit px-1.5 py-0.5 transition-[color,translate] duration-(--duration-base) ease-(--ease-out-soft) hover:text-(--color-ink) motion-reduce:transition-none ${
-                active
-                  ? "translate-x-(--spacing-nav-indent) text-(--color-ink)"
-                  : "text-(--color-ink-muted)"
+              className={`stagger-rail -mx-1.5 block w-fit px-1.5 py-0.5 transition-colors duration-(--duration-fast) hover:text-(--color-ink) ${
+                active ? "text-(--color-ink)" : "text-(--color-ink-muted)"
               }`}
               style={{ "--i": index } as React.CSSProperties}
             >
