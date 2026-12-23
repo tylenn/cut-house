@@ -30,4 +30,4 @@ export const DEFAULT_DESCRIPTION =
 export const PRINCIPAL = "Tylen";
 
 /** The name against the first row of a project's credits, above collaborators. */
-export const PRINCIPAL_CREDIT = "Tylen Schloss";
+export const PRINCIPAL_CREDIT = PRINCIPAL;
