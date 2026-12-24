@@ -41,7 +41,12 @@ export default async function InquirePage() {
         {page?.image?.asset ? (
           <SanityImage
             image={page.image}
-            sizes="47vw"
+            // The frame is 47vw wide and full height, and the still is
+            // cropped to cover it, so a landscape still is drawn wider than
+            // the frame. Ask for the width it is actually drawn at.
+            sizes={`max(47vw, ${Math.ceil(
+              100 * (page.image.dimensions?.aspectRatio ?? 1),
+            )}vh)`}
             className="h-full w-full object-cover"
             priority
           />
