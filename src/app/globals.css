@@ -58,6 +58,17 @@
   --width-nav-col: 7rem;
   --spacing-caption-gap: 1.5rem;
   --width-rail-caption: clamp(13rem, 16vw, 18rem);
+  /* Inquire page: where "inquire" steps to, the form's left edge and width,
+     the gap between fields, and the still's share of the screen. */
+  --inquire-nav-step: 7vw;
+  --inquire-form-left: 20vw;
+  --width-inquire-form: clamp(16rem, 28vw, 30rem);
+  --spacing-inquire-fields: clamp(2rem, 7vh, 4.5rem);
+  --width-inquire-still: 47vw;
+  /* One nav item: a body line plus its py-0.5. */
+  --height-nav-row: calc(
+    var(--text-body) * var(--text-body--line-height) + 0.25rem
+  );
   /* Clear space kept between the caption column and the film. */
   --spacing-caption-film: 2.5rem;
   --site-opening-y: 50dvh;
@@ -78,10 +89,12 @@
   --duration-home-return: 1600ms;
   --duration-page-out: 900ms;
   --duration-page-white-hold: 220ms;
-  /* Project caption beside the nav: credits drop open after the title. */
-  --delay-caption-drop: 500ms;
-  --duration-caption-drop: 1200ms;
-  --stagger-caption-drop: 250ms;
+  /* Opening a project on a wide screen: "projects" slides across, then the
+     caption's rows fade in one after another beneath it. */
+  --duration-nav-slide: 700ms;
+  --delay-caption-rows: 450ms;
+  --duration-caption-row: 700ms;
+  --stagger-caption-rows: 300ms;
 
   /* One-time intro. */
   --ease-opening: cubic-bezier(0.17, 1, 0.28, 1);
@@ -450,19 +463,31 @@ html[data-site-intro="splash"] .site-chrome {
     );
   }
 
+  /* One nav row under "projects", which slides across to head it. */
   .rail-caption {
     display: block;
     position: absolute;
-    /* Level with "projects": the nav items carry py-0.5. */
-    top: 0.125rem;
+    top: var(--height-nav-row);
     left: calc(
       var(--spacing-edge) + var(--width-nav-col) + var(--spacing-caption-gap)
     );
     width: var(--width-rail-caption);
+    color: var(--color-ink-muted);
+  }
+
+  /* Every row is a nav row: same size, same line, same padding. */
+  .rail-caption-row {
+    padding-block: 0.125rem;
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
   }
 
   .project-caption-inline {
     display: none;
+  }
+
+  .site-rail-nav[data-project] .rail-nav-projects {
+    translate: calc(var(--width-nav-col) + var(--spacing-caption-gap)) 0;
   }
 
   /* Leaving the page: the caption fades with the film under the cover, rather
@@ -475,37 +500,190 @@ html[data-site-intro="splash"] .site-chrome {
     opacity: 0;
   }
 
-  /* Arriving: the title fades in with the page, then the credits and links
-     drop open beneath it, top to bottom. */
-  .rail-caption-content {
-    animation: reveal-in var(--duration-reveal-in) var(--ease-reveal) both;
-  }
-
-  .rail-caption-content > :not(:first-child) {
-    animation: caption-drop var(--duration-caption-drop) var(--ease-reveal) both;
-    animation-delay: var(--delay-caption-drop);
-  }
-
-  .rail-caption-content > :nth-child(n + 3) {
-    animation-delay: calc(var(--delay-caption-drop) + var(--stagger-caption-drop));
+  /* Arriving: each row fades in after the one above, building downward. */
+  .rail-caption-row {
+    animation: caption-row-in var(--duration-caption-row) var(--ease-reveal)
+      both;
+    animation-delay: calc(
+      var(--delay-caption-rows) + var(--i, 0) * var(--stagger-caption-rows)
+    );
   }
 }
 
-@keyframes caption-drop {
+/* Sliding "projects" across (and back) on wide screens; the colour keeps its
+   quick hover change. */
+.rail-nav-projects {
+  transition:
+    color var(--duration-fast),
+    translate var(--duration-nav-slide) var(--ease-reveal);
+}
+
+@keyframes caption-row-in {
   from {
-    clip-path: inset(0 0 100% 0);
-    translate: 0 -0.25rem;
+    opacity: 0;
   }
   to {
-    clip-path: inset(0 0 0 0);
-    translate: 0 0;
+    opacity: 1;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .rail-caption-content,
-  .rail-caption-content > * {
+  .rail-caption-row {
     animation: none;
+  }
+
+  .rail-nav-projects {
+    transition: color var(--duration-fast);
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Inquire page — the form beside the nav, a still filling the right half.
+   --------------------------------------------------------------------------- */
+.inquire-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-inquire-fields);
+}
+
+.inquire-field {
+  position: relative;
+  display: block;
+  border-bottom: 1px solid var(--color-ink-muted);
+  transition: border-color var(--duration-fast);
+}
+
+.inquire-field:focus-within {
+  border-color: var(--color-ink);
+}
+
+.inquire-field input,
+.inquire-field textarea {
+  display: block;
+  width: 100%;
+  padding: 1.1rem 0 0.35rem;
+  border: 0;
+  border-radius: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--color-ink);
+  font: inherit;
+  resize: none;
+}
+
+/* The project description grows with what is typed, up to a third of the
+   screen, then scrolls. */
+.inquire-field textarea {
+  field-sizing: content;
+  max-height: 33vh;
+}
+
+/* On the line until the field is used, then stepped up and small. */
+.inquire-label {
+  position: absolute;
+  bottom: 0.35rem;
+  left: 0;
+  color: var(--color-ink);
+  pointer-events: none;
+  transform-origin: left bottom;
+  transition:
+    translate var(--duration-base) var(--ease-out-soft),
+    scale var(--duration-base) var(--ease-out-soft),
+    color var(--duration-base) var(--ease-out-soft);
+}
+
+.inquire-field:focus-within .inquire-label,
+.inquire-field:has(:not(:placeholder-shown)) .inquire-label {
+  translate: 0 -1.2rem;
+  scale: 0.85;
+  color: var(--color-ink-muted);
+}
+
+/* The bot trap: present for the form, absent for people. */
+.inquire-trap {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.inquire-actions {
+  display: flex;
+  align-items: baseline;
+  gap: 1.5rem;
+}
+
+.inquire-submit {
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  transition: color var(--duration-fast);
+}
+
+.inquire-submit:hover {
+  color: var(--color-ink-muted);
+}
+
+.inquire-submit:disabled {
+  cursor: default;
+  color: var(--color-ink-muted);
+}
+
+.inquire-error {
+  color: var(--color-ink-muted);
+}
+
+/* Phones and narrow windows: the form, then the still below it. */
+.inquire-still {
+  margin-top: 3rem;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: var(--color-rule);
+}
+
+/* Desktop: the form is held level with the nav, clear of the rail, and the
+   still runs the full height of the right of the screen. The form narrows
+   rather than reach the still; below 1024px it would be too narrow, so
+   smaller screens stack. */
+@media (min-width: 1024px) {
+  .inquire-column {
+    --inquire-left: max(var(--inquire-form-left), var(--spacing-rail) + 2rem);
+    position: fixed;
+    top: var(--site-opening-y);
+    left: var(--inquire-left);
+    width: min(
+      var(--width-inquire-form),
+      100vw - var(--width-inquire-still) - var(--inquire-left) - 2.5rem
+    );
+    translate: 0 -50%;
+  }
+
+  .inquire-still {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: var(--width-inquire-still);
+    margin: 0;
+    aspect-ratio: auto;
+  }
+
+  .site-rail-nav[data-inquire] .rail-nav-inquire {
+    translate: var(--inquire-nav-step) 0;
+  }
+}
+
+/* Sliding "inquire" across (and back); its colour keeps the quick hover. */
+.rail-nav-inquire {
+  transition:
+    color var(--duration-fast),
+    translate var(--duration-nav-slide) var(--ease-reveal);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rail-nav-inquire {
+    transition: color var(--duration-fast);
   }
 }
 

@@ -142,3 +142,16 @@ export const INFO_PAGE_QUERY = defineQuery(`
     seo { title, description, noIndex, image { ${IMAGE_FRAGMENT} } }
   }
 `);
+
+/** The inquire page: its still and SEO. */
+export const INQUIRE_PAGE_QUERY = defineQuery(`
+  *[_id == "inquirePage"][0] {
+    image { ${IMAGE_FRAGMENT} },
+    seo { title, description, noIndex, image { ${IMAGE_FRAGMENT} } }
+  }
+`);
+
+/** Where inquiries are sent: the contact email in Site settings. */
+export const INQUIRY_RECIPIENT_QUERY = defineQuery(`
+  *[_id == "siteSettings"][0].email
+`);
