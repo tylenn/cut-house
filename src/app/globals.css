@@ -634,10 +634,9 @@ html[data-site-intro="splash"] .site-chrome {
   color: var(--color-ink-muted);
 }
 
-/* Phones and narrow windows: the form, then the still below it. */
+/* Phones and narrow windows: the form alone, no still. */
 .inquire-still {
-  margin-top: 3rem;
-  aspect-ratio: 4 / 5;
+  display: none;
   overflow: hidden;
   background: var(--color-rule);
 }
@@ -660,13 +659,12 @@ html[data-site-intro="splash"] .site-chrome {
   }
 
   .inquire-still {
+    display: block;
     position: fixed;
     top: 0;
     right: 0;
     bottom: 0;
     width: var(--width-inquire-still);
-    margin: 0;
-    aspect-ratio: auto;
   }
 
   .site-rail-nav[data-inquire] .rail-nav-inquire {

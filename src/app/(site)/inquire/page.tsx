@@ -23,7 +23,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 /**
  * The inquiry form beside the nav, with a still filling the right of the
- * screen on desktop. Phones stack the form over the still.
+ * screen on desktop. Phones and narrow windows show the form alone.
  */
 export default async function InquirePage() {
   const { data: page } = await sanityFetch({
@@ -41,7 +41,12 @@ export default async function InquirePage() {
         {page?.image?.asset ? (
           <SanityImage
             image={page.image}
-            sizes="(min-width: 1024px) 47vw, 100vw"
+            // The frame is 47vw wide and full height, and the still is
+            // cropped to cover it, so a landscape still is drawn wider than
+            // the frame. Ask for the width it is actually drawn at.
+            sizes={`max(47vw, ${Math.ceil(
+              100 * (page.image.dimensions?.aspectRatio ?? 1),
+            )}vh)`}
             className="h-full w-full object-cover"
             priority
           />
