@@ -23,7 +23,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 /**
  * The inquiry form beside the nav, with a still filling the right of the
- * screen on desktop. Phones stack the form over the still.
+ * screen on desktop. Phones and narrow windows show the form alone.
  */
 export default async function InquirePage() {
   const { data: page } = await sanityFetch({
@@ -41,7 +41,7 @@ export default async function InquirePage() {
         {page?.image?.asset ? (
           <SanityImage
             image={page.image}
-            sizes="(min-width: 1024px) 47vw, 100vw"
+            sizes="47vw"
             className="h-full w-full object-cover"
             priority
           />
