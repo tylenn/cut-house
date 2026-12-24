@@ -67,7 +67,7 @@ export function InquireForm() {
 
       <div className="inquire-actions">
         <button type="submit" disabled={pending} className="inquire-submit">
-          {pending ? "sending" : "send"}
+          {pending ? "submitting" : "submit"}
         </button>
         {state.status === "error" ? (
           <p className="inquire-error" role="alert">
