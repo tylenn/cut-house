@@ -30,8 +30,14 @@ export function isWorkPath(path: string | null | undefined): boolean {
   return path?.startsWith("/work/") ?? false;
 }
 
-/** Fade main to page color, then navigate — grid ↔ project detail. */
+/**
+ * Fade main to page color, then navigate: grid ↔ project detail, and to or
+ * from the inquire page. The cover holds until the new page has loaded, where
+ * a view transition would show the old page and then snap to the new one.
+ */
 export function usesPageWhiteTransition(from: string, to: string | null): boolean {
   if (!to) return false;
+  if (to === "/inquire" && from !== "/inquire") return true;
+  if (from === "/inquire" && to === "/") return true;
   return isWorkPath(to) || (isWorkPath(from) && to === "/");
 }
