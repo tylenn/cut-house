@@ -44,7 +44,12 @@ export function TransitionLink({ href, onClick, ...props }: Props) {
 
         if (usesPageWhiteTransition(pathname, to)) {
           event.preventDefault();
-          runPageWhiteTransition(router, href as PushTarget, to!);
+          runPageWhiteTransition(
+            router,
+            href as PushTarget,
+            to!,
+            to === "/inquire" || pathname === "/inquire",
+          );
           return;
         }
 
