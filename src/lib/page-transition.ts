@@ -5,8 +5,10 @@ import type { useRouter } from "next/navigation";
 
 import {
   MOTION_PAGE_OUT_MS,
+  MOTION_PAGE_OUT_QUICK_MS,
   MOTION_PAGE_WHITE_HOLD_MS,
   MOTION_REVEAL_IN_MS,
+  MOTION_REVEAL_IN_QUICK_MS,
 } from "@/lib/motion";
 import type { PushTarget } from "@/lib/routes";
 
@@ -33,13 +35,19 @@ export function runPageWhiteTransition(
   router: ReturnType<typeof useRouter>,
   href: PushTarget,
   targetPath: string,
+  /** The quicker fade, used to and from the inquire page. */
+  quick = false,
 ): void {
+  const pageOutMs = quick ? MOTION_PAGE_OUT_QUICK_MS : MOTION_PAGE_OUT_MS;
+  const revealInMs = quick ? MOTION_REVEAL_IN_QUICK_MS : MOTION_REVEAL_IN_MS;
+
   if (targetPath === "/") {
     document.documentElement.dataset.skipHomeEnter = "true";
   }
 
   const cover = ensureCover();
   cover.classList.remove("is-releasing");
+  cover.toggleAttribute("data-quick", quick);
   // Force reflow so rapid back-to-back clicks restart the fade-in.
   void cover.offsetWidth;
   cover.classList.add("is-visible");
@@ -58,7 +66,8 @@ export function runPageWhiteTransition(
 
         window.setTimeout(() => {
           cover.classList.remove("is-releasing");
-        }, MOTION_REVEAL_IN_MS);
+  cover.toggleAttribute("data-quick", quick);
+        }, revealInMs);
       }, MOTION_PAGE_WHITE_HOLD_MS);
     };
 
@@ -79,5 +88,5 @@ export function runPageWhiteTransition(
 
     // Avoid trapping the page behind the cover if navigation is interrupted.
     window.setTimeout(release, 8000);
-  }, MOTION_PAGE_OUT_MS);
+  }, pageOutMs);
 }

@@ -895,6 +895,13 @@ html[data-site-intro="splash"] .site-opening-menu-toggle {
   transition-duration: var(--duration-reveal-in);
 }
 
+/* To and from the inquire page: each half of the fade 250ms quicker. Keep in
+   sync with MOTION_*_QUICK_MS in lib/motion.ts. */
+.page-transition-cover[data-quick] {
+  --duration-page-out: 650ms;
+  --duration-reveal-in: 850ms;
+}
+
 /* ---------------------------------------------------------------------------
    Cross-page transitions.
 
