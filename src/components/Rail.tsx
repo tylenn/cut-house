@@ -47,6 +47,13 @@ export function Rail({ name }: { name: string }) {
   const infoOpen =
     pathname === "/info" || pathname.startsWith("/info/");
 
+  // On a project page (or with the info sheet open over one), "projects"
+  // steps across into the caption column on wide screens, heading the
+  // project's title and credits.
+  const onProject =
+    pathname.startsWith("/work/") ||
+    (infoOpen && (infoOrigin?.startsWith("/work/") ?? false));
+
   const isActive = (href: string) => {
     if (href === "/info") return false;
     if (href === "/") {
@@ -148,7 +155,10 @@ export function Rail({ name }: { name: string }) {
       </div>
 
       {/* Desktop nav, centred down the left edge */}
-      <nav className="site-chrome-nav site-rail-nav hidden px-(--spacing-edge) md:block">
+      <nav
+        className="site-chrome-nav site-rail-nav hidden px-(--spacing-edge) md:block"
+        data-project={onProject ? "" : undefined}
+      >
         {NAV.map((item, index) => {
           if (!item.href) {
             return (
@@ -173,7 +183,7 @@ export function Rail({ name }: { name: string }) {
               }
               className={`stagger-rail -mx-1.5 block w-fit px-1.5 py-0.5 transition-colors duration-(--duration-fast) hover:text-(--color-ink) ${
                 active ? "text-(--color-ink)" : "text-(--color-ink-muted)"
-              }`}
+              } ${item.href === "/" ? "rail-nav-projects" : ""}`}
               style={{ "--i": index } as React.CSSProperties}
             >
               {item.label}

@@ -58,6 +58,10 @@
   --width-nav-col: 7rem;
   --spacing-caption-gap: 1.5rem;
   --width-rail-caption: clamp(13rem, 16vw, 18rem);
+  /* One nav item: a body line plus its py-0.5. */
+  --height-nav-row: calc(
+    var(--text-body) * var(--text-body--line-height) + 0.25rem
+  );
   /* Clear space kept between the caption column and the film. */
   --spacing-caption-film: 2.5rem;
   --site-opening-y: 50dvh;
@@ -78,10 +82,12 @@
   --duration-home-return: 1600ms;
   --duration-page-out: 900ms;
   --duration-page-white-hold: 220ms;
-  /* Project caption beside the nav: credits drop open after the title. */
-  --delay-caption-drop: 500ms;
-  --duration-caption-drop: 1200ms;
-  --stagger-caption-drop: 250ms;
+  /* Opening a project on a wide screen: "projects" slides across, then the
+     caption's rows fade in one after another beneath it. */
+  --duration-nav-slide: 700ms;
+  --delay-caption-rows: 450ms;
+  --duration-caption-row: 700ms;
+  --stagger-caption-rows: 300ms;
 
   /* One-time intro. */
   --ease-opening: cubic-bezier(0.17, 1, 0.28, 1);
@@ -450,19 +456,31 @@ html[data-site-intro="splash"] .site-chrome {
     );
   }
 
+  /* One nav row under "projects", which slides across to head it. */
   .rail-caption {
     display: block;
     position: absolute;
-    /* Level with "projects": the nav items carry py-0.5. */
-    top: 0.125rem;
+    top: var(--height-nav-row);
     left: calc(
       var(--spacing-edge) + var(--width-nav-col) + var(--spacing-caption-gap)
     );
     width: var(--width-rail-caption);
+    color: var(--color-ink-muted);
+  }
+
+  /* Every row is a nav row: same size, same line, same padding. */
+  .rail-caption-row {
+    padding-block: 0.125rem;
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
   }
 
   .project-caption-inline {
     display: none;
+  }
+
+  .site-rail-nav[data-project] .rail-nav-projects {
+    translate: calc(var(--width-nav-col) + var(--spacing-caption-gap)) 0;
   }
 
   /* Leaving the page: the caption fades with the film under the cover, rather
@@ -475,37 +493,40 @@ html[data-site-intro="splash"] .site-chrome {
     opacity: 0;
   }
 
-  /* Arriving: the title fades in with the page, then the credits and links
-     drop open beneath it, top to bottom. */
-  .rail-caption-content {
-    animation: reveal-in var(--duration-reveal-in) var(--ease-reveal) both;
-  }
-
-  .rail-caption-content > :not(:first-child) {
-    animation: caption-drop var(--duration-caption-drop) var(--ease-reveal) both;
-    animation-delay: var(--delay-caption-drop);
-  }
-
-  .rail-caption-content > :nth-child(n + 3) {
-    animation-delay: calc(var(--delay-caption-drop) + var(--stagger-caption-drop));
+  /* Arriving: each row fades in after the one above, building downward. */
+  .rail-caption-row {
+    animation: caption-row-in var(--duration-caption-row) var(--ease-reveal)
+      both;
+    animation-delay: calc(
+      var(--delay-caption-rows) + var(--i, 0) * var(--stagger-caption-rows)
+    );
   }
 }
 
-@keyframes caption-drop {
+/* Sliding "projects" across (and back) on wide screens; the colour keeps its
+   quick hover change. */
+.rail-nav-projects {
+  transition:
+    color var(--duration-fast),
+    translate var(--duration-nav-slide) var(--ease-reveal);
+}
+
+@keyframes caption-row-in {
   from {
-    clip-path: inset(0 0 100% 0);
-    translate: 0 -0.25rem;
+    opacity: 0;
   }
   to {
-    clip-path: inset(0 0 0 0);
-    translate: 0 0;
+    opacity: 1;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .rail-caption-content,
-  .rail-caption-content > * {
+  .rail-caption-row {
     animation: none;
+  }
+
+  .rail-nav-projects {
+    transition: color var(--duration-fast);
   }
 }
 

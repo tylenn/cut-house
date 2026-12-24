@@ -83,13 +83,23 @@ export default async function ProjectPage({ params }: Props) {
   // column's. Phones keep the full width.
   const portraitWidth = playbackId ? portraitFrameWidth(aspectRatio) : undefined;
 
-  // Title, credits and links share one size, weight and line spacing, so the
-  // caption reads as a single block. It is drawn twice: under the film (the
-  // server-rendered copy, shown on smaller screens) and in the rail beside the
-  // nav on wide ones, where only the first copy is a heading.
-  // The title matches the nav's size; the credits and links below stay at the
-  // caption size, stepped in from it on desktop.
-  const caption = (Heading: "h1" | "p") => (
+  // The side column's rows: his own first, then the crew.
+  const railRows = [
+    ...(project.roles?.length
+      ? [{ key: "principal", role: project.roles.join(", "), name: PRINCIPAL_CREDIT, url: undefined }]
+      : []),
+    ...(project.credits ?? []).map((entry) => ({
+      key: entry._key,
+      role: entry.role,
+      name: entry.name,
+      url: entry.url ?? undefined,
+    })),
+  ];
+
+  // The caption under the film: the server-rendered copy, shown below the
+  // width where the side column fits. The title matches the nav's size; the
+  // credits and links below stay at the caption size, stepped in on desktop.
+  const caption = (Heading: "h1") => (
     <>
       <Heading className="mb-1 text-(length:--text-body) leading-(--text-body--line-height)">
         {project.title}
@@ -167,8 +177,53 @@ export default async function ProjectPage({ params }: Props) {
     <>
       <JsonLd data={projectJsonLd(project, `/work/${slug}`, shareImage)} />
       <RailCaption>
-        <div className="rail-caption-content text-(length:--text-caption) leading-(--text-caption--line-height)">
-          {caption("p")}
+        {/* The side column on wide screens: one line per row at the nav's
+            size and spacing, so it reads as the nav continued. Each row fades
+            in after the one above (--i, see .rail-caption-row). */}
+        <div className="rail-caption-content">
+          <p className="rail-caption-row text-(--color-ink)" style={{ "--i": 0 } as React.CSSProperties}>
+            {project.title}
+            {project.client ? ` — ${project.client}` : null}
+          </p>
+          {railRows.map((row, index) => (
+            <div
+              key={row.key}
+              className="rail-caption-row flex justify-between gap-4"
+              style={{ "--i": index + 1 } as React.CSSProperties}
+            >
+              <span className="min-w-0">{row.role}</span>
+              <span className="shrink-0 text-right">
+                {row.url ? (
+                  <a
+                    href={row.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="transition-colors duration-(--duration-fast) hover:text-(--color-ink)"
+                  >
+                    {row.name}
+                  </a>
+                ) : (
+                  row.name
+                )}
+              </span>
+            </div>
+          ))}
+          {links.map((link, index) => (
+            <p
+              key={link.key}
+              className="rail-caption-row"
+              style={{ "--i": railRows.length + 1 + index } as React.CSSProperties}
+            >
+              <a
+                href={link.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-(--color-ink) underline underline-offset-2 transition-colors duration-(--duration-fast) hover:text-(--color-ink-muted)"
+              >
+                {link.label?.trim() || "View the campaign"}
+              </a>
+            </p>
+          ))}
         </div>
       </RailCaption>
       <ProjectPageStagger filmRatio={playbackId ? (aspectRatio ?? 16 / 9) : undefined}>
