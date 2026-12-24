@@ -86,6 +86,39 @@ export type RichText = Array<
     }
 >;
 
+export type InquirePage = {
+  _id: string;
+  _type: "inquirePage";
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  image?: {
+    asset?: SanityImageAssetReference;
+    media?: unknown;
+    hotspot?: SanityImageHotspot;
+    crop?: SanityImageCrop;
+    alt?: string;
+    _type: "image";
+  };
+  seo?: Seo;
+};
+
+export type SanityImageCrop = {
+  _type: "sanity.imageCrop";
+  top?: number;
+  bottom?: number;
+  left?: number;
+  right?: number;
+};
+
+export type SanityImageHotspot = {
+  _type: "sanity.imageHotspot";
+  x?: number;
+  y?: number;
+  height?: number;
+  width?: number;
+};
+
 export type InfoPage = {
   _id: string;
   _type: "infoPage";
@@ -106,22 +139,6 @@ export type InfoPage = {
   };
   clients?: Array<string>;
   seo?: Seo;
-};
-
-export type SanityImageCrop = {
-  _type: "sanity.imageCrop";
-  top?: number;
-  bottom?: number;
-  left?: number;
-  right?: number;
-};
-
-export type SanityImageHotspot = {
-  _type: "sanity.imageHotspot";
-  x?: number;
-  y?: number;
-  height?: number;
-  width?: number;
 };
 
 export type SanityFileAssetReference = {
@@ -483,9 +500,10 @@ export type AllSanitySchemaTypes =
   | FilmClip
   | Credit
   | RichText
-  | InfoPage
+  | InquirePage
   | SanityImageCrop
   | SanityImageHotspot
+  | InfoPage
   | SanityFileAssetReference
   | SiteSettings
   | Category
@@ -843,6 +861,60 @@ export type INFO_PAGE_QUERY_RESULT =
     }
   | null;
 
+// Source: src/sanity/lib/queries.ts
+// Variable: INQUIRE_PAGE_QUERY
+// Query: *[_id == "inquirePage"][0] {    image {   asset,  hotspot,  crop,  alt,  "lqip": asset->metadata.lqip,  "dimensions": asset->metadata.dimensions },    seo { title, description, noIndex, image {   asset,  hotspot,  crop,  alt,  "lqip": asset->metadata.lqip,  "dimensions": asset->metadata.dimensions } }  }
+export type INQUIRE_PAGE_QUERY_RESULT =
+  | {
+      image: null;
+      seo: null;
+    }
+  | {
+      image: null;
+      seo: {
+        title: string | null;
+        description: string | null;
+        noIndex: boolean | null;
+        image: {
+          asset: SanityImageAssetReference | null;
+          hotspot: SanityImageHotspot | null;
+          crop: SanityImageCrop | null;
+          alt: null;
+          lqip: string | null;
+          dimensions: SanityImageDimensions | null;
+        } | null;
+      } | null;
+    }
+  | {
+      image: {
+        asset: SanityImageAssetReference | null;
+        hotspot: SanityImageHotspot | null;
+        crop: SanityImageCrop | null;
+        alt: string | null;
+        lqip: string | null;
+        dimensions: SanityImageDimensions | null;
+      } | null;
+      seo: {
+        title: string | null;
+        description: string | null;
+        noIndex: boolean | null;
+        image: {
+          asset: SanityImageAssetReference | null;
+          hotspot: SanityImageHotspot | null;
+          crop: SanityImageCrop | null;
+          alt: null;
+          lqip: string | null;
+          dimensions: SanityImageDimensions | null;
+        } | null;
+      } | null;
+    }
+  | null;
+
+// Source: src/sanity/lib/queries.ts
+// Variable: INQUIRY_RECIPIENT_QUERY
+// Query: *[_id == "siteSettings"][0].email
+export type INQUIRY_RECIPIENT_QUERY_RESULT = null | string;
+
 // Query TypeMap
 declare global {
   interface SanityQueries {
@@ -854,6 +926,8 @@ declare global {
     '\n  *[_id == "siteSettings"][0].favicon.asset->url\n': SITE_ICON_QUERY_RESULT;
     '\n  *[_id == "siteSettings"][0] {\n    title,\n    tagline,\n    description,\n    email,\n    socialLinks[] { _key, label, url },\n    lettermark { \n  asset,\n  hotspot,\n  crop,\n  alt,\n  "lqip": asset->metadata.lqip,\n  "dimensions": asset->metadata.dimensions\n },\n    ogImage { \n  asset,\n  hotspot,\n  crop,\n  alt,\n  "lqip": asset->metadata.lqip,\n  "dimensions": asset->metadata.dimensions\n },\n    "resumeUrl": resume.asset->url,\n    "openingClipUrl": openingClip.asset->url\n  }\n': SITE_SETTINGS_QUERY_RESULT;
     '\n  *[_id == "infoPage"][0] {\n    heading,\n    availability,\n    bio[] {\n      ...,\n      _type == "inlineImage" => { \n  asset,\n  hotspot,\n  crop,\n  alt,\n  "lqip": asset->metadata.lqip,\n  "dimensions": asset->metadata.dimensions\n, caption },\n      markDefs[] { ... }\n    },\n    readMoreUrl,\n    portrait { \n  asset,\n  hotspot,\n  crop,\n  alt,\n  "lqip": asset->metadata.lqip,\n  "dimensions": asset->metadata.dimensions\n },\n    clients,\n    seo { title, description, noIndex, image { \n  asset,\n  hotspot,\n  crop,\n  alt,\n  "lqip": asset->metadata.lqip,\n  "dimensions": asset->metadata.dimensions\n } }\n  }\n': INFO_PAGE_QUERY_RESULT;
+    '\n  *[_id == "inquirePage"][0] {\n    image { \n  asset,\n  hotspot,\n  crop,\n  alt,\n  "lqip": asset->metadata.lqip,\n  "dimensions": asset->metadata.dimensions\n },\n    seo { title, description, noIndex, image { \n  asset,\n  hotspot,\n  crop,\n  alt,\n  "lqip": asset->metadata.lqip,\n  "dimensions": asset->metadata.dimensions\n } }\n  }\n': INQUIRE_PAGE_QUERY_RESULT;
+    '\n  *[_id == "siteSettings"][0].email\n': INQUIRY_RECIPIENT_QUERY_RESULT;
   }
 }
 // Lets @sanity/client releases that predate the global registry read it too

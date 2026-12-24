@@ -10,13 +10,13 @@ import { RAIL_CAPTION_ID } from "@/components/RailCaption";
 import { Wordmark } from "@/components/Wordmark";
 
 type NavItem =
-  | { href: "/" | "/info"; label: string }
-  /** Shown ahead of its page existing; not a link yet. */
+  | { href: "/" | "/inquire" | "/info"; label: string }
+  /** Shown ahead of its page existing; not a link. */
   | { href: null; label: string };
 
 const NAV: readonly NavItem[] = [
   { href: "/", label: "projects" },
-  { href: null, label: "inquire" },
+  { href: "/inquire", label: "inquire" },
   { href: "/info", label: "information" },
 ];
 
@@ -53,6 +53,10 @@ export function Rail({ name }: { name: string }) {
   const onProject =
     pathname.startsWith("/work/") ||
     (infoOpen && (infoOrigin?.startsWith("/work/") ?? false));
+
+  // On the inquire page, "inquire" steps across towards the form.
+  const onInquire =
+    pathname === "/inquire" || (infoOpen && infoOrigin === "/inquire");
 
   const isActive = (href: string) => {
     if (href === "/info") return false;
@@ -158,6 +162,7 @@ export function Rail({ name }: { name: string }) {
       <nav
         className="site-chrome-nav site-rail-nav hidden px-(--spacing-edge) md:block"
         data-project={onProject ? "" : undefined}
+        data-inquire={onInquire ? "" : undefined}
       >
         {NAV.map((item, index) => {
           if (!item.href) {
@@ -183,7 +188,9 @@ export function Rail({ name }: { name: string }) {
               }
               className={`stagger-rail -mx-1.5 block w-fit px-1.5 py-0.5 transition-colors duration-(--duration-fast) hover:text-(--color-ink) ${
                 active ? "text-(--color-ink)" : "text-(--color-ink-muted)"
-              } ${item.href === "/" ? "rail-nav-projects" : ""}`}
+              } ${item.href === "/" ? "rail-nav-projects" : ""} ${
+                item.href === "/inquire" ? "rail-nav-inquire" : ""
+              }`}
               style={{ "--i": index } as React.CSSProperties}
             >
               {item.label}
