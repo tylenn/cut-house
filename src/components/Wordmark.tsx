@@ -20,7 +20,7 @@ export function Wordmark({
   return (
     <TransitionLink
       href="/"
-      className={`block w-max max-w-none whitespace-nowrap text-(length:--text-wordmark) leading-(--text-wordmark--line-height) font-wordmark font-normal ${className}`}
+      className={`block w-max max-w-none whitespace-nowrap text-(length:--text-wordmark) leading-(--text-wordmark--line-height) font-wordmark font-normal tracking-(--tracking-wordmark) ${className}`}
     >
       {label}
     </TransitionLink>

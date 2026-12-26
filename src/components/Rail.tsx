@@ -119,7 +119,7 @@ export function Rail({ name }: { name: string }) {
                 return (
                   <span
                     key={item.label}
-                    className="stagger-rail block w-fit py-0.5 text-(--color-ink-muted)"
+                    className="stagger-rail font-nav block w-fit py-0.5 text-(--color-ink-muted)"
                     style={{ "--i": index } as React.CSSProperties}
                   >
                     {item.label}
@@ -137,7 +137,7 @@ export function Rail({ name }: { name: string }) {
                       : undefined
                   }
                   // The current page reads in black, the rest in grey; no bold.
-                  className={`stagger-rail block w-fit py-0.5 transition-colors duration-(--duration-fast) ${
+                  className={`stagger-rail font-nav block w-fit py-0.5 transition-colors duration-(--duration-fast) ${
                     active ? "text-(--color-ink)" : "text-(--color-ink-muted)"
                   }`}
                   style={{ "--i": index } as React.CSSProperties}
@@ -169,7 +169,7 @@ export function Rail({ name }: { name: string }) {
             return (
               <span
                 key={item.label}
-                className="stagger-rail -mx-1.5 block w-fit px-1.5 py-0.5 text-(--color-ink-muted)"
+                className="stagger-rail font-nav -mx-1.5 block w-fit px-1.5 py-0.5 text-(--color-ink-muted)"
                 style={{ "--i": index } as React.CSSProperties}
               >
                 {item.label}
@@ -186,7 +186,7 @@ export function Rail({ name }: { name: string }) {
                   ? () => setInfoOrigin(pathname)
                   : undefined
               }
-              className={`stagger-rail -mx-1.5 block w-fit px-1.5 py-0.5 transition-colors duration-(--duration-fast) hover:text-(--color-ink) ${
+              className={`stagger-rail font-nav -mx-1.5 block w-fit px-1.5 py-0.5 transition-colors duration-(--duration-fast) hover:text-(--color-ink) ${
                 active ? "text-(--color-ink)" : "text-(--color-ink-muted)"
               } ${item.href === "/" ? "rail-nav-projects" : ""} ${
                 item.href === "/inquire" ? "rail-nav-inquire" : ""

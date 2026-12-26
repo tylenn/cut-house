@@ -15,9 +15,15 @@
   --color-hover: #e8e8e8;
 
   --font-sans: Helvetica, "Helvetica Neue", Arial, sans-serif;
-  /* The logo. "Cut House Wordmark" is the face below; Helvetica wherever it
-     is not available. */
-  --font-wordmark: "Cut House Wordmark", var(--font-sans);
+  /* The logo: Schibsted Grotesk, as the nav (--font-link, loaded in the root
+     layout). The Neue Haas face below, "Cut House Wordmark", is kept for
+     going back to it. */
+  --font-wordmark: var(--font-link), var(--font-sans);
+  /* The logo's letters drawn in tight. */
+  --tracking-wordmark: -0.04em;
+  /* The nav items and campaign links: Schibsted Grotesk, loaded in the root
+     layout as --font-link. */
+  --font-nav: var(--font-link), var(--font-sans);
 
   --text-meta: 0.6875rem;
   --text-meta--line-height: 1.4;
@@ -34,7 +40,7 @@
   --text-title--line-height: 1.25;
   --text-display: 2.75rem;
   --text-display--line-height: 1;
-  --text-wordmark: 2.1rem;
+  --text-wordmark: 2.3rem;
   --text-wordmark--line-height: 1;
   /* The desktop rail's logo, a quarter as large again. */
   --text-wordmark-desktop: calc(var(--text-wordmark) * 1.25);
@@ -537,10 +543,20 @@ html[data-site-intro="splash"] .site-chrome {
   }
 }
 
-/* A project's campaign links: no underline at rest; on hover a line draws in
-   from the left, and draws back out on leaving. */
+/* A project's caption, beside the nav and under the film, shares the nav's
+   face. */
+.rail-caption,
+.project-caption-inline {
+  font-family: var(--font-nav);
+}
+
+/* A project's campaign links: set in Schibsted Grotesk (loaded in the root
+   layout) to stand apart from the credits. No underline at rest; on hover a
+   line draws in from the left, and draws back out on leaving. */
 .campaign-link {
   display: inline-block;
+  font-family: var(--font-nav);
+  font-weight: 400;
   background-image: linear-gradient(currentColor, currentColor);
   background-repeat: no-repeat;
   background-position: 0 100%;
