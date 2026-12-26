@@ -99,15 +99,16 @@ export default async function ProjectPage({ params }: Props) {
   // The caption under the film: the server-rendered copy, shown below the
   // width where the side column fits. The title matches the nav's size; the
   // credits and links below stay at the caption size, stepped in on desktop.
+  // Phones set the title in bold and give the credits more line spacing.
   const caption = (Heading: "h1") => (
     <>
-      <Heading className="mb-1 text-(length:--text-body) leading-(--text-body--line-height)">
+      <Heading className="mb-1 text-(length:--text-body) leading-(--text-body--line-height) max-md:mb-1.5 max-md:font-bold">
         {project.title}
         {project.client ? ` — ${project.client}` : null}
       </Heading>
 
       {project.roles?.length || project.credits?.length ? (
-        <div className="md:pl-(--spacing-caption-indent) text-(--color-ink-muted)">
+        <div className="md:pl-(--spacing-caption-indent) text-(--color-ink-muted) max-md:leading-[1.8]">
           {/* His row first, and in full ink: the same role/name shape as
               everyone below, but it is the one the visitor came for.
               Phones set every row full width, role left and name right, with
