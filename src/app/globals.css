@@ -15,9 +15,10 @@
   --color-hover: #e8e8e8;
 
   --font-sans: Helvetica, "Helvetica Neue", Arial, sans-serif;
-  /* The logo. "Cut House Wordmark" is the face below; Helvetica wherever it
-     is not available. */
-  --font-wordmark: "Cut House Wordmark", var(--font-sans);
+  /* The logo: Schibsted Grotesk, as the nav (--font-link, loaded in the root
+     layout). The Neue Haas face below, "Cut House Wordmark", is kept for
+     going back to it. */
+  --font-wordmark: var(--font-link), var(--font-sans);
   /* The nav items and campaign links: Schibsted Grotesk, loaded in the root
      layout as --font-link. */
   --font-nav: var(--font-link), var(--font-sans);
