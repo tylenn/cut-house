@@ -543,6 +543,13 @@ html[data-site-intro="splash"] .site-chrome {
   }
 }
 
+/* A project's caption, beside the nav and under the film, shares the nav's
+   face. */
+.rail-caption,
+.project-caption-inline {
+  font-family: var(--font-nav);
+}
+
 /* A project's campaign links: set in Schibsted Grotesk (loaded in the root
    layout) to stand apart from the credits. No underline at rest; on hover a
    line draws in from the left, and draws back out on leaving. */
