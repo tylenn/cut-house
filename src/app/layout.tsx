@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from "next";
-import { Schibsted_Grotesk } from "next/font/google";
 import { draftMode } from "next/headers";
 import { VisualEditing } from "next-sanity/visual-editing";
 
@@ -15,15 +14,6 @@ import { SITE_ICON_QUERY } from "@/sanity/lib/queries";
 import { SITE_INTRO_BOOTSTRAP } from "@/lib/site-intro";
 
 import "./globals.css";
-
-/** The nav items and the campaign links on project pages (--font-nav).
- *  Self-hosted by Next at build time, so every visitor sees it. */
-const linkFont = Schibsted_Grotesk({
-  subsets: ["latin"],
-  weight: "400",
-  display: "swap",
-  variable: "--font-link",
-});
 
 const baseMetadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -131,7 +121,7 @@ export default async function RootLayout({
   const { isEnabled: isDraftMode } = await draftMode();
 
   return (
-    <html lang="en" className={linkFont.variable} suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning>
       <body>
         {/* Sets data-site-intro before paint on first home visit — see site-intro.ts. */}
         <script dangerouslySetInnerHTML={{ __html: SITE_INTRO_BOOTSTRAP }} />
