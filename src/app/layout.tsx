@@ -16,8 +16,8 @@ import { SITE_INTRO_BOOTSTRAP } from "@/lib/site-intro";
 
 import "./globals.css";
 
-/** The campaign links on project pages (.campaign-link). Self-hosted by Next
- *  at build time, so every visitor sees it. */
+/** The nav items and the campaign links on project pages (--font-nav).
+ *  Self-hosted by Next at build time, so every visitor sees it. */
 const linkFont = Schibsted_Grotesk({
   subsets: ["latin"],
   weight: "400",
