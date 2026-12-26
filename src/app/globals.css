@@ -18,6 +18,9 @@
   /* The logo. "Cut House Wordmark" is the face below; Helvetica wherever it
      is not available. */
   --font-wordmark: "Cut House Wordmark", var(--font-sans);
+  /* A project's campaign links. "Cut House Mono" is the face below; the
+     system's monospace wherever it is not available. */
+  --font-link-mono: "Cut House Mono", ui-monospace, "SF Mono", Menlo, monospace;
 
   --text-meta: 0.6875rem;
   --text-meta--line-height: 1.4;
@@ -131,6 +134,19 @@
     local("Neue Haas Grotesk Display"),
     local("Neue Haas Grotesk Text Pro"),
     local("Neue Haas Grotesk");
+}
+
+/* Forma DJR Mono Regular, for the campaign links. Like the logo's face, it is
+   loaded only from the visitor's own installed fonts: the font files are not
+   in this public repository. */
+@font-face {
+  font-family: "Cut House Mono";
+  font-weight: 400;
+  font-style: normal;
+  src:
+    local("FormaDJRMono-Regular"),
+    local("Forma DJR Mono Regular"),
+    local("Forma DJR Mono");
 }
 
 @layer base {
@@ -534,6 +550,31 @@ html[data-site-intro="splash"] .site-chrome {
 
   .rail-nav-projects {
     transition: color var(--duration-fast);
+  }
+}
+
+/* A project's campaign links: the mono face, no underline at rest; on hover
+   a line draws in from the left, and draws back out on leaving. */
+.campaign-link {
+  display: inline-block;
+  font-family: var(--font-link-mono);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 0% 1px;
+  transition: background-size var(--duration-base) var(--ease-out-soft);
+}
+
+.campaign-link:hover,
+.campaign-link:focus-visible {
+  background-size: 100% 1px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .campaign-link {
+    transition: none;
   }
 }
 
