@@ -160,9 +160,8 @@ export default async function ProjectPage({ params }: Props) {
                 href={link.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                // Regular weight like the rest of the caption, underlined so it
-                // reads as a link; on desktop it fades to grey on hover.
-                className="inline-block underline underline-offset-2 transition-colors duration-(--duration-fast) md:hover:text-(--color-ink-muted)"
+                // An underline draws in on hover (.campaign-link).
+                className="campaign-link"
               >
                 {link.label?.trim() || "View the campaign"}
               </a>
@@ -218,7 +217,7 @@ export default async function ProjectPage({ params }: Props) {
                 href={link.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-(--color-ink) underline underline-offset-2 transition-colors duration-(--duration-fast) hover:text-(--color-ink-muted)"
+                className="campaign-link text-(--color-ink)"
               >
                 {link.label?.trim() || "View the campaign"}
               </a>
