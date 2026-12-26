@@ -82,6 +82,10 @@ export default async function ProjectPage({ params }: Props) {
   // centre it, and keep the title and credits on its edges rather than the
   // column's. Phones keep the full width.
   const portraitWidth = playbackId ? portraitFrameWidth(aspectRatio) : undefined;
+  const isPortraitStill = (still: { dimensions?: { aspectRatio?: number | null } | null }) =>
+    (still.dimensions?.aspectRatio ?? 1) < 1;
+  const portraitStills = (project.gallery ?? []).filter(isPortraitStill);
+  const wideStills = (project.gallery ?? []).filter((still) => !isPortraitStill(still));
 
   // The side column's rows: his own first, then the crew.
   const railRows = [
@@ -267,6 +271,28 @@ export default async function ProjectPage({ params }: Props) {
       </header>
         </div>
 
+      {/* Vertical stills (a 9:16 GIF, say) sit straight under the film, four
+          across on desktop and two on phones. Wider stills keep their place
+          further down. */}
+      {portraitStills.length ? (
+        <div className="mt-2 grid grid-cols-2 gap-1 md:grid-cols-4">
+          {portraitStills.map((still) => (
+            <figure key={still._key}>
+              <SanityImage
+                image={still}
+                sizes="(max-width: 768px) 50vw, 15vw"
+                className="h-auto w-full"
+              />
+              {still.caption ? (
+                <figcaption className="pt-1.5 text-(--color-ink-muted)">
+                  {still.caption}
+                </figcaption>
+              ) : null}
+            </figure>
+          ))}
+        </div>
+      ) : null}
+
       {project.body?.length ? (
         <div className="mt-8 max-w-[62ch]">
           <PortableText value={project.body} />
@@ -303,9 +329,9 @@ export default async function ProjectPage({ params }: Props) {
         </div>
       ) : null}
 
-      {project.gallery?.length ? (
+      {wideStills.length ? (
         <div className="mt-10 grid grid-cols-1 gap-(--spacing-gutter) md:grid-cols-2">
-          {project.gallery.map((still) => (
+          {wideStills.map((still) => (
             <figure key={still._key}>
               <SanityImage
                 image={still}
