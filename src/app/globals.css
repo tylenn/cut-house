@@ -676,6 +676,24 @@ html[data-site-intro="splash"] .site-chrome {
   background: var(--color-rule);
 }
 
+/* Phones: the form is spread down the screen rather than packed under the
+   header. Space is measured in screen height, so a taller phone gets more
+   room above, between the fields and before "submit". */
+@media (max-width: 1023.98px) {
+  .inquire-column {
+    padding-top: clamp(2rem, 7dvh, 5rem);
+    padding-bottom: 3rem;
+  }
+
+  .inquire-form {
+    gap: clamp(2rem, 8dvh, 5rem);
+  }
+
+  .inquire-actions {
+    margin-top: clamp(0.5rem, 5dvh, 3.5rem);
+  }
+}
+
 /* Desktop: the form is held level with the nav, clear of the rail, and the
    still runs the full height of the right of the screen. The form narrows
    rather than reach the still; below 1024px it would be too narrow, so
