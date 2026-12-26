@@ -15,15 +15,13 @@
   --color-hover: #e8e8e8;
 
   --font-sans: Helvetica, "Helvetica Neue", Arial, sans-serif;
-  /* The logo: Schibsted Grotesk, as the nav (--font-link, loaded in the root
-     layout). The Neue Haas face below, "Cut House Wordmark", is kept for
-     going back to it. */
-  --font-wordmark: var(--font-link), var(--font-sans);
-  /* The logo's letters drawn in tight. */
-  --tracking-wordmark: -0.04em;
-  /* The nav items and campaign links: Schibsted Grotesk, loaded in the root
-     layout as --font-link. */
-  --font-nav: var(--font-link), var(--font-sans);
+  /* The logo: Helvetica, as the rest of the site. The Neue Haas face below,
+     "Cut House Wordmark", is kept for going back to it. */
+  --font-wordmark: var(--font-sans);
+  --tracking-wordmark: 0;
+  /* Project captions and campaign links: Schibsted Grotesk, loaded in the
+     root layout as --font-link. */
+  --font-caption: var(--font-link), var(--font-sans);
 
   --text-meta: 0.6875rem;
   --text-meta--line-height: 1.4;
@@ -543,11 +541,10 @@ html[data-site-intro="splash"] .site-chrome {
   }
 }
 
-/* A project's caption, beside the nav and under the film, shares the nav's
-   face. */
+/* A project's caption, beside the nav and under the film. */
 .rail-caption,
 .project-caption-inline {
-  font-family: var(--font-nav);
+  font-family: var(--font-caption);
 }
 
 /* A project's campaign links: set in Schibsted Grotesk (loaded in the root
@@ -555,7 +552,7 @@ html[data-site-intro="splash"] .site-chrome {
    line draws in from the left, and draws back out on leaving. */
 .campaign-link {
   display: inline-block;
-  font-family: var(--font-nav);
+  font-family: var(--font-caption);
   font-weight: 400;
   background-image: linear-gradient(currentColor, currentColor);
   background-repeat: no-repeat;
