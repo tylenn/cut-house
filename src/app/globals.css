@@ -537,10 +537,13 @@ html[data-site-intro="splash"] .site-chrome {
   }
 }
 
-/* A project's campaign links: no underline at rest; on hover a line draws in
-   from the left, and draws back out on leaving. */
+/* A project's campaign links: set in Schibsted Grotesk (loaded in the root
+   layout) to stand apart from the credits. No underline at rest; on hover a
+   line draws in from the left, and draws back out on leaving. */
 .campaign-link {
   display: inline-block;
+  font-family: var(--font-link), var(--font-sans);
+  font-weight: 400;
   background-image: linear-gradient(currentColor, currentColor);
   background-repeat: no-repeat;
   background-position: 0 100%;

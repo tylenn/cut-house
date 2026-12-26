@@ -160,7 +160,8 @@ export default async function ProjectPage({ params }: Props) {
                 href={link.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                // An underline draws in on hover (.campaign-link).
+                // Schibsted Grotesk; an underline draws in on hover
+                // (.campaign-link).
                 className="campaign-link"
               >
                 {link.label?.trim() || "View the campaign"}
