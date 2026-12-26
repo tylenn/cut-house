@@ -18,7 +18,7 @@
   /* The logo: Helvetica, as the rest of the site. The Neue Haas face below,
      "Cut House Wordmark", is kept for going back to it. */
   --font-wordmark: var(--font-sans);
-  --tracking-wordmark: 0;
+  --tracking-wordmark: -0.04em;
   /* Project captions and campaign links: Schibsted Grotesk, loaded in the
      root layout as --font-link. */
   --font-caption: var(--font-link), var(--font-sans);
@@ -41,7 +41,7 @@
   --text-wordmark: 2.3rem;
   --text-wordmark--line-height: 1;
   /* The desktop rail's logo, a quarter as large again. */
-  --text-wordmark-desktop: calc(var(--text-wordmark) * 1.25);
+  --text-wordmark-desktop: 6rem;
 
   --spacing-rail: 13rem;
   --spacing-gutter: 2px;
