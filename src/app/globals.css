@@ -38,7 +38,7 @@
   --text-wordmark: 2.3rem;
   --text-wordmark--line-height: 1;
   /* The desktop rail's logo, a quarter as large again. */
-  --text-wordmark-desktop: 3.5rem;
+  --text-wordmark-desktop: 3.125rem;
 
   --spacing-rail: 13rem;
   --spacing-gutter: 2px;
