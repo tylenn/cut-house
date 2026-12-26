@@ -19,9 +19,6 @@
      "Cut House Wordmark", is kept for going back to it. */
   --font-wordmark: var(--font-sans);
   --tracking-wordmark: -0.04em;
-  /* Project captions and campaign links: Schibsted Grotesk, loaded in the
-     root layout as --font-link. */
-  --font-caption: var(--font-link), var(--font-sans);
 
   --text-meta: 0.6875rem;
   --text-meta--line-height: 1.4;
@@ -541,19 +538,10 @@ html[data-site-intro="splash"] .site-chrome {
   }
 }
 
-/* A project's caption, beside the nav and under the film. */
-.rail-caption,
-.project-caption-inline {
-  font-family: var(--font-caption);
-}
-
-/* A project's campaign links: set in Schibsted Grotesk (loaded in the root
-   layout) to stand apart from the credits. No underline at rest; on hover a
-   line draws in from the left, and draws back out on leaving. */
+/* A project's campaign links: no underline at rest; on hover a line draws in
+   from the left, and draws back out on leaving. */
 .campaign-link {
   display: inline-block;
-  font-family: var(--font-caption);
-  font-weight: 400;
   background-image: linear-gradient(currentColor, currentColor);
   background-repeat: no-repeat;
   background-position: 0 100%;
