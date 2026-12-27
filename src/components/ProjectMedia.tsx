@@ -83,7 +83,7 @@ export function ProjectMedia({
         fill
         sizes={sizes}
         priority={priority}
-        className="object-cover transition-transform duration-(--duration-slow) ease-(--ease-out-soft) group-hover:scale-[1.02]"
+        className="object-cover transition-transform duration-(--duration-slow) ease-(--ease-out-soft) group-hover:scale-[1.01]"
       />
 
       {loopUrl && mounted ? (
@@ -104,7 +104,7 @@ export function ProjectMedia({
               autoPlay
               aria-hidden
               onLoadedData={() => setReady(true)}
-              className="h-full w-full object-cover transition-transform duration-(--duration-slow) ease-(--ease-out-soft) group-hover:scale-[1.02]"
+              className="h-full w-full object-cover transition-transform duration-(--duration-slow) ease-(--ease-out-soft) group-hover:scale-[1.01]"
             />
           ) : (
             <Image
@@ -116,7 +116,7 @@ export function ProjectMedia({
               unoptimized
               aria-hidden
               onLoad={() => setReady(true)}
-              className="object-cover transition-transform duration-(--duration-slow) ease-(--ease-out-soft) group-hover:scale-[1.02]"
+              className="object-cover transition-transform duration-(--duration-slow) ease-(--ease-out-soft) group-hover:scale-[1.01]"
             />
           )}
         </div>

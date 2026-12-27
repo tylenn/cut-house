@@ -43,7 +43,7 @@ export function ProjectCard({
         alt={label}
         sizes={sizes}
         priority={priority}
-        className="h-full w-full object-cover transition-transform duration-(--duration-slow) ease-(--ease-out-soft) group-hover:scale-[1.02]"
+        className="h-full w-full object-cover transition-transform duration-(--duration-slow) ease-(--ease-out-soft) group-hover:scale-[1.01]"
       />
     </div>
   ) : posterUrl ? (
