@@ -80,7 +80,6 @@
   --duration-base: 320ms;
   --duration-slow: 620ms;
   /* How far the other grid tiles fade while one is hovered. */
-  --opacity-grid-dim: 0.5;
 
   /* Site reveals — everything except the one-time intro. */
   --ease-reveal: cubic-bezier(0.19, 1, 0.22, 1);
@@ -894,19 +893,20 @@ html[data-site-intro="splash"] .site-opening-menu-toggle {
 }
 
 /* ---------------------------------------------------------------------------
-   Work grid hover — the other tiles fade back so the hovered one leads.
+   Work grid hover — the tile under the cursor turns black and white; the rest
+   of the grid keeps its colour, so the page never sits dimmed while the
+   cursor rests on it.
 
-   The fade sits on an inner wrapper because the tile link itself carries the
-   intro animation, whose fill would override an opacity set on it. Touch
-   screens have no hover, so they never see it.
+   The filter sits on an inner wrapper because the tile link itself carries
+   the intro animation. Touch screens have no hover, so they never see it.
    --------------------------------------------------------------------------- */
 .work-tile {
-  transition: opacity var(--duration-base) var(--ease-out-soft);
+  transition: filter var(--duration-base) var(--ease-out-soft);
 }
 
 @media (hover: hover) {
-  .work-grid:has(a:hover) a:not(:hover) .work-tile {
-    opacity: var(--opacity-grid-dim);
+  .work-grid a:hover .work-tile {
+    filter: grayscale(1);
   }
 }
 
