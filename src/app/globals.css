@@ -38,7 +38,7 @@
   --text-wordmark: 2.3rem;
   --text-wordmark--line-height: 1;
   /* The desktop rail's logo, a quarter as large again. */
-  --text-wordmark-desktop: 3.125rem;
+  --text-wordmark-desktop: 2.25rem;
 
   --spacing-rail: 13rem;
   --spacing-gutter: 2px;
@@ -46,12 +46,11 @@
   --spacing-grid: 0.25rem;
   /* Desktop edge. Mobile tightens this in the base layer. */
   --spacing-edge: 1.75rem;
-  /* Extra room between the wordmark and the work column so the grid
-     shrinks instead of sitting flush against the rail. */
-  --spacing-work-gap: 8rem;
-  /* The work grid's share of the screen width, a little over what the old
-     86rem grid took up on the 2560px-wide monitor the site was designed on. */
-  --width-work-share: 60vw;
+  /* White space kept between the rail (logo and nav) and the work column. */
+  --spacing-work-gap: 2.5rem;
+  /* The work column's cap. At 100vw it simply fills the screen beside the
+     rail, less the gap above, so the three grid columns share it evenly. */
+  --width-work-share: 100vw;
   /* A project page's column on desktop, centred on the screen. */
   --width-project: 50vw;
   /* Project captions beside the nav on wide screens: the nav's own column,
