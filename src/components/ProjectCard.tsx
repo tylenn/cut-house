@@ -21,7 +21,7 @@ export function ProjectCard({
 
   const playbackId = video?.playbackId ?? undefined;
   const label = title ?? "Untitled";
-  const sizes = "(max-width: 768px) 100vw, 45vw";
+  const sizes = "(max-width: 768px) 100vw, (max-width: 1024px) 40vw, 28vw";
 
   // uploaded asset -> Mux-generated -> nothing, for both the frame and the loop.
   const posterUrl = playbackId
