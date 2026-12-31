@@ -34,7 +34,7 @@ export const SITE_INTRO_WORDMARK_IN_AT_MS =
 export const SITE_INTRO_WORDMARK_IN_DURATION_MS = 600;
 
 /** How long the wordmark holds before the card lifts. */
-export const SITE_INTRO_WORDMARK_HOLD_MS = 700;
+export const SITE_INTRO_WORDMARK_HOLD_MS = 1700;
 
 /** The card slides up off the screen — keep in sync with globals.css. */
 export const SITE_INTRO_LIFT_DURATION_MS = 700;
