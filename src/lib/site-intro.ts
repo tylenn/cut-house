@@ -49,10 +49,14 @@ export function getSiteIntroDoneAtMs(): number {
    out, then the white card fades out as the page fades in, in its staged
    order ("chrome"). */
 
+/** Phones: the tagline starts in almost at once, so there is little plain
+ *  white on arrival — keep in sync with globals.css. */
+export const SITE_INTRO_FADE_TAGLINE_IN_DELAY_MS = 100;
+
 /** Phones: a slower left-to-right reveal — keep in sync with globals.css. */
 export const SITE_INTRO_FADE_TAGLINE_IN_DURATION_MS = 3600;
 
-/** Phones: a brief hold before the tagline fades out, at 4.1s. */
+/** Phones: a brief hold before the tagline fades out, at 3.8s. */
 export const SITE_INTRO_FADE_TAGLINE_HOLD_MS = 100;
 
 
@@ -72,7 +76,7 @@ export const SITE_INTRO_FADE_TAGLINE_OUT_DURATION_MS = 700;
 
 /** Phones: the page starts fading in, and the white card out. */
 export const SITE_INTRO_FADE_PAGE_AT_MS =
-  SITE_INTRO_TAGLINE_IN_DELAY_MS +
+  SITE_INTRO_FADE_TAGLINE_IN_DELAY_MS +
   SITE_INTRO_FADE_TAGLINE_IN_DURATION_MS +
   SITE_INTRO_FADE_TAGLINE_HOLD_MS +
   SITE_INTRO_FADE_TAGLINE_OUT_DURATION_MS;

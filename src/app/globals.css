@@ -858,10 +858,12 @@ html[data-site-intro="splash"] .site-chrome {
    the quick-start curve desktop uses. Keep in sync with lib/site-intro.ts. */
 @media (max-width: 767.98px) {
   :root {
+    /* The tagline starts in almost at once. */
+    --delay-opening-tagline-in: 100ms;
     --duration-opening-tagline-in: 3600ms;
-    /* The tagline fades out at 4.1s, just after its reveal; the page fades
+    /* The tagline fades out at 3.8s, just after its reveal; the page fades
        in right after. */
-    --delay-opening-tagline-out: 4100ms;
+    --delay-opening-tagline-out: 3800ms;
     --duration-opening-tagline-out: 700ms;
     --duration-opening-grid: 1800ms;
     --duration-opening-chrome: 1350ms;
