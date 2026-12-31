@@ -857,7 +857,9 @@ html[data-site-intro="splash"] .site-chrome {
   height: calc(100% - 2 * var(--spacing-opening-border));
   object-fit: cover;
   opacity: 0;
-  transition: opacity 600ms var(--ease-in-out-firm);
+  /* Fades up out of the black frame, the same soft wash it once had from
+     white. */
+  transition: opacity 2000ms var(--ease-reveal);
 }
 
 .site-opening-clip[data-state="ready"] {
@@ -866,7 +868,7 @@ html[data-site-intro="splash"] .site-chrome {
 
 /* Tablets and desktops, with a clip set: the card is the film's frame from
    the very first paint, black inside the white border with white type, and
-   the clip fades up out of the black once it is playing. No white wash, and
+   the clip fades up out of the black over 2s once it is playing. No white wash, and
    the type never switches colour. */
 @media (min-width: 768px) {
   .site-opening-backdrop[data-has-clip]::before {
