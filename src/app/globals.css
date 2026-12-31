@@ -866,6 +866,17 @@ html[data-site-intro="splash"] .site-chrome {
   opacity: 1;
 }
 
+/* Tablets and desktops, with a clip set: where the browser shows a scrollbar
+   (a Mac set to always show them, or a mouse plugged in), it goes dark while
+   the film is up, so its white track does not read as a thicker border on
+   the right. It turns back to normal once the card has gone. */
+@media (min-width: 768px) {
+  html[data-site-intro="splash"]:has(.site-opening-backdrop[data-has-clip]),
+  html[data-site-intro="lift"]:has(.site-opening-backdrop[data-has-clip]) {
+    scrollbar-color: #5a5a5a #1c1c1c;
+  }
+}
+
 /* Tablets and desktops, with a clip set: the card is the film's frame from
    the very first paint, black inside the white border with white type, and
    the clip fades up out of the black over 2s once it is playing. No white wash, and
