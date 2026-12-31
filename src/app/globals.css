@@ -107,9 +107,9 @@
   --delay-opening-tagline-in: 400ms;
   /* Left-to-right reveal. */
   --duration-opening-tagline-in: 3000ms;
-  /* Phones: the tagline fades out after its 2100ms hold. */
-  --delay-opening-tagline-out: 5500ms;
-  --duration-opening-tagline-out: 640ms;
+  /* Phones: the tagline fades out at 4.5s, after a 1100ms hold. */
+  --delay-opening-tagline-out: 4500ms;
+  --duration-opening-tagline-out: 1000ms;
   /* The card sliding up off the screen, a moment after the page is put in
      place under it. */
   --delay-opening-lift: 300ms;
