@@ -24,6 +24,9 @@ import {
  * playing. A blocked autoplay (iPhone Low Power Mode) or a slow network
  * leaves a plain white card with dark type, which lifts the same way.
  */
+/** How far the logo's baseline sits below the border's inner edge, in em. */
+const LOGO_BLEED_EM = 0.03;
+
 export function SiteOpening({
   tagline,
   name,
@@ -38,9 +41,9 @@ export function SiteOpening({
   const taglineRef = useRef<HTMLParagraphElement>(null);
   const logoRef = useRef<HTMLParagraphElement>(null);
 
-  // Sit the logo's letters exactly on the border: measure, in this browser's
-  // own Helvetica, how far the ink starts from the text box's left edge and
-  // how far the baseline sits above its bottom. In em, so they hold at any
+  // Sit the logo's letters on the border: measure, in this browser's own
+  // Helvetica, how far the ink starts from the text box's left edge and how
+  // far the baseline sits above its bottom. In em, so they hold at any
   // screen size.
   useLayoutEffect(() => {
     const logo = logoRef.current;
@@ -54,8 +57,10 @@ export function SiteOpening({
     context.letterSpacing = style.letterSpacing;
     const metrics = context.measureText(logo.textContent ?? "");
     const inkLeft = -metrics.actualBoundingBoxLeft;
-    const drop =
-      metrics.fontBoundingBoxDescent - Math.max(0, metrics.actualBoundingBoxDescent);
+    // The baseline goes on the border, so flat-bottomed letters (H, u, t)
+    // meet it, plus a little more so nothing floats; round letters dip a
+    // touch further into the white, where it does not show.
+    const drop = metrics.fontBoundingBoxDescent + size * LOGO_BLEED_EM;
     if (Number.isFinite(inkLeft) && Number.isFinite(drop)) {
       logo.style.setProperty("--logo-ink-left", `${inkLeft / size}em`);
       logo.style.setProperty("--logo-drop", `${drop / size}em`);

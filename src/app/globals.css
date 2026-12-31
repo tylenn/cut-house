@@ -389,7 +389,8 @@ html[data-site-intro="lift"] .site-opening-backdrop {
 }
 
 /* The logo, large and still in the card's bottom-left corner, its letters
-   touching the white border on the left and at the baseline; it lifts away
+   touching the white border on the left and bleeding just into it at the
+   bottom; it lifts away
    with the card. Light over a playing clip, dark on the plain white card.
 
    --logo-ink-left and --logo-drop are how far the letters sit in from the
@@ -398,7 +399,7 @@ html[data-site-intro="lift"] .site-opening-backdrop {
    little; the values here are close for Helvetica on a Mac. */
 .site-opening-logo {
   --logo-ink-left: 0.05em;
-  --logo-drop: 0.22em;
+  --logo-drop: 0.25em;
   position: absolute;
   left: var(--spacing-opening-border);
   bottom: var(--spacing-opening-border);
