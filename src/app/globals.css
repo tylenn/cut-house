@@ -104,9 +104,9 @@
   --stagger-opening-chrome-step: 35ms;
   /* The card alone first (the clip fading in), then the tagline. Keep these
      in sync with lib/site-intro.ts. */
-  --delay-opening-tagline-in: 200ms;
+  --delay-opening-tagline-in: 400ms;
   /* Left-to-right reveal. */
-  --duration-opening-tagline-in: 1400ms;
+  --duration-opening-tagline-in: 3000ms;
   /* The card sliding up off the screen, a moment after the page is put in
      place under it. */
   --delay-opening-lift: 300ms;

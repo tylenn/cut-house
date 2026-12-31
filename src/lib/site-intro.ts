@@ -12,13 +12,13 @@ export type SiteIntroPhase = "splash" | "lift" | "grid" | "chrome";
 
 /** The card alone, clip fading in, before the tagline — keep in sync with
  *  globals.css. */
-export const SITE_INTRO_TAGLINE_IN_DELAY_MS = 200;
+export const SITE_INTRO_TAGLINE_IN_DELAY_MS = 400;
 
 /** Tagline left-to-right reveal — keep in sync with globals.css. */
-export const SITE_INTRO_TAGLINE_IN_DURATION_MS = 1400;
+export const SITE_INTRO_TAGLINE_IN_DURATION_MS = 3000;
 
 /** How long the tagline holds on the film before the card lifts. */
-export const SITE_INTRO_TAGLINE_HOLD_MS = 3260;
+export const SITE_INTRO_TAGLINE_HOLD_MS = 2100;
 
 /** The page is put in place under the card this long before it moves, so the
  *  page's own work is done before the slide starts — keep in sync with
