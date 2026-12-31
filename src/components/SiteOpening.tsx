@@ -20,10 +20,15 @@ import {
  * Then the whole card, tagline and all, slides up off the screen and the page
  * is simply there underneath.
  *
- * The clip is fetched only when the opening runs, and shown only once it is
+ * The clip plays on tablets and desktops only; phones get the plain white
+ * card. It is fetched only when the opening runs, and shown only once it is
  * playing. A blocked autoplay (iPhone Low Power Mode) or a slow network
  * leaves a plain white card with dark type, which lifts the same way.
  */
+/** Where the opening clip plays: tablets and desktops, not phones. Keep in
+ *  sync with .site-opening-clip in globals.css. */
+const CLIP_MEDIA = "(min-width: 768px)";
+
 /** How far the logo's baseline sits below the border's inner edge, in em
  *  (0: on it). */
 const LOGO_BLEED_EM = 0;
@@ -92,7 +97,8 @@ export function SiteOpening({
 
     if (!document.documentElement.dataset.siteIntro) return;
 
-    const clip = clipRef.current;
+    // Phones get the plain white card: the clip is never fetched there.
+    const clip = window.matchMedia(CLIP_MEDIA).matches ? clipRef.current : null;
     const onPlaying = () => {
       if (!clip) return;
       clip.dataset.state = "ready";
