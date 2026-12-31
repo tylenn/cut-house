@@ -107,6 +107,9 @@
   --delay-opening-tagline-in: 400ms;
   /* Left-to-right reveal. */
   --duration-opening-tagline-in: 3000ms;
+  /* Phones: the tagline fades out after its 2100ms hold. */
+  --delay-opening-tagline-out: 5500ms;
+  --duration-opening-tagline-out: 640ms;
   /* The card sliding up off the screen, a moment after the page is put in
      place under it. */
   --delay-opening-lift: 300ms;
@@ -851,11 +854,27 @@ html[data-site-intro="splash"] .site-chrome {
   opacity: 1;
 }
 
-/* Phones: just the plain white card and the tagline; no clip, no logo. */
+/* Phones: just the plain white card and the tagline; no clip, no logo. The
+   tagline fades out at the end of its hold, as the original opening did, and
+   the page then fades in under it ("chrome" phase) instead of the lift. */
 @media (max-width: 767.98px) {
   .site-opening-clip,
   .site-opening-logo {
     display: none;
+  }
+
+  html[data-site-intro="splash"] .site-opening-tagline {
+    animation:
+      site-splash-tagline-in var(--duration-opening-tagline-in)
+        var(--ease-in-out-firm) var(--delay-opening-tagline-in) both,
+      site-splash-tagline-out var(--duration-opening-tagline-out)
+        var(--ease-reveal) var(--delay-opening-tagline-out) forwards;
+  }
+}
+
+@keyframes site-splash-tagline-out {
+  to {
+    opacity: 0;
   }
 }
 
