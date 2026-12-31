@@ -388,6 +388,29 @@ html[data-site-intro="lift"] .site-opening-backdrop {
   display: block;
 }
 
+/* The logo, large and still in the card's bottom-left corner, sitting on
+   the border; it lifts away with the card. Light over a playing clip, dark
+   on the plain white card. */
+.site-opening-logo {
+  position: absolute;
+  left: var(--spacing-opening-border);
+  bottom: var(--spacing-opening-border);
+  z-index: 1;
+  margin: 0;
+  white-space: nowrap;
+  font-size: max(3rem, 8.5vw);
+  line-height: 0.74;
+  letter-spacing: -0.03em;
+  /* Optical: Helvetica's C sits a touch in from its box. */
+  translate: -0.04em 0;
+  color: var(--color-ink);
+  pointer-events: none;
+}
+
+.site-opening-backdrop[data-on-clip] .site-opening-logo {
+  color: var(--color-page);
+}
+
 /* The card is its own layer from the start, so sliding it costs the browser
    nothing but moving that layer. */
 .site-opening-backdrop {

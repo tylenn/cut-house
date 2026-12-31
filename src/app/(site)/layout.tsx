@@ -5,6 +5,7 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { SiteOpening } from "@/components/SiteOpening";
 import { SetupNotice } from "@/components/SetupNotice";
 import { SITE_NAME, resolveSiteTagline } from "@/lib/site";
+import { formatSiteTitle } from "@/lib/site-intro";
 import { siteJsonLd } from "@/lib/seo";
 import { isPlaceholderProject } from "@/sanity/env";
 import { sanityFetch } from "@/sanity/lib/live";
@@ -31,6 +32,7 @@ export default async function SiteLayout({
       {/* The unencoded settings: stega must not touch a media URL. */}
       <SiteOpening
         tagline={tagline}
+        name={formatSiteTitle(name)}
         clipUrl={seoSettings?.openingClipUrl ?? undefined}
       />
       {seoSettings ? <JsonLd data={siteJsonLd(seoSettings)} /> : null}

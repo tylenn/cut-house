@@ -26,9 +26,11 @@ import {
  */
 export function SiteOpening({
   tagline,
+  name,
   clipUrl,
 }: {
   tagline: string;
+  name: string;
   clipUrl?: string;
 }) {
   const pathname = usePathname();
@@ -63,6 +65,7 @@ export function SiteOpening({
       clip.dataset.state = "ready";
       // Light type over the film; dark stays for the plain white card.
       taglineRef.current?.setAttribute("data-on-clip", "");
+      taglineRef.current?.parentElement?.setAttribute("data-on-clip", "");
     };
     if (clip) {
       clip.addEventListener("playing", onPlaying);
@@ -110,6 +113,13 @@ export function SiteOpening({
         {/* Inside the card, so it rides up with the film. */}
         <p ref={taglineRef} className="site-opening-tagline">
           {tagline}
+        </p>
+        {/* The logo, large and still in the card's bottom-left corner. */}
+        <p
+          className="site-opening-logo"
+          aria-hidden
+        >
+          {name}
         </p>
       </div>
     </>
