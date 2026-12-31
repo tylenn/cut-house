@@ -2,6 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { useEffect, useLayoutEffect, useRef } from "react";
+import { preconnect } from "react-dom";
 
 import {
   SITE_INTRO_FADE_PAGE_AT_MS,
@@ -34,6 +35,10 @@ import {
  *  phones. Keep in sync with the phone rules in globals.css. */
 const CLIP_MEDIA = "(min-width: 768px)";
 
+const CLIP_START_SCRIPT = `(function(){try{var v=document.currentScript.previousElementSibling;if(!document.documentElement.dataset.siteIntro||!matchMedia(${JSON.stringify(
+  CLIP_MEDIA,
+)}).matches)return;v.muted=true;v.preload="auto";var p=v.play();if(p)p.catch(function(){})}catch(e){}})();`;
+
 export function SiteOpening({
   tagline,
   name,
@@ -44,6 +49,8 @@ export function SiteOpening({
   clipUrl?: string;
 }) {
   const pathname = usePathname();
+  // Open the connection to the clip's host while the page is still arriving.
+  if (clipUrl) preconnect(new URL(clipUrl).origin);
   const clipRef = useRef<HTMLVideoElement>(null);
   const taglineRef = useRef<HTMLParagraphElement>(null);
   const logoRef = useRef<HTMLParagraphElement>(null);
@@ -116,6 +123,9 @@ export function SiteOpening({
     };
     if (clip) {
       clip.addEventListener("playing", onPlaying);
+      // The inline script below may have started it already, before the
+      // page's JavaScript arrived.
+      if (!clip.paused && clip.readyState >= 3) onPlaying();
       clip.muted = true; // Autoplay is only allowed muted.
       clip.preload = "auto";
       void clip.play().catch(() => {});
@@ -145,19 +155,31 @@ export function SiteOpening({
 
   return (
     <>
-      <div className="site-opening-backdrop">
+      <div
+        className="site-opening-backdrop"
+        data-has-clip={clipUrl && pathname === "/" ? "" : undefined}
+      >
         {clipUrl && pathname === "/" ? (
-          // preload="none": nothing is fetched unless the opening plays it.
-          <video
-            ref={clipRef}
-            aria-hidden
-            className="site-opening-clip"
-            src={clipUrl}
-            muted
-            loop
-            playsInline
-            preload="none"
-          />
+          <>
+            {/* preload="none": nothing is fetched unless the opening plays
+                it. */}
+            <video
+              ref={clipRef}
+              aria-hidden
+              className="site-opening-clip"
+              src={clipUrl}
+              muted
+              loop
+              playsInline
+              preload="none"
+            />
+            {/* Starts the clip the moment the page arrives, while the rest
+                of it is still loading, rather than waiting for the site's
+                JavaScript. Only when the opening runs, and not on phones. */}
+            <script
+              dangerouslySetInnerHTML={{ __html: CLIP_START_SCRIPT }}
+            />
+          </>
         ) : null}
         {/* Inside the card, so it rides up with the film. */}
         <p ref={taglineRef} className="site-opening-tagline">

@@ -857,11 +857,29 @@ html[data-site-intro="splash"] .site-chrome {
   height: calc(100% - 2 * var(--spacing-opening-border));
   object-fit: cover;
   opacity: 0;
-  transition: opacity var(--duration-opening-tagline-in) var(--ease-reveal);
+  transition: opacity 600ms var(--ease-in-out-firm);
 }
 
 .site-opening-clip[data-state="ready"] {
   opacity: 1;
+}
+
+/* Tablets and desktops, with a clip set: the card is the film's frame from
+   the very first paint, black inside the white border with white type, and
+   the clip fades up out of the black once it is playing. No white wash, and
+   the type never switches colour. */
+@media (min-width: 768px) {
+  .site-opening-backdrop[data-has-clip]::before {
+    content: "";
+    position: absolute;
+    inset: var(--spacing-opening-border);
+    background: #000;
+  }
+
+  .site-opening-backdrop[data-has-clip] .site-opening-tagline,
+  .site-opening-backdrop[data-has-clip] .site-opening-logo {
+    color: var(--color-page);
+  }
 }
 
 /* Phones: a slower reveal, and a soft, even fade into the site, rather than
