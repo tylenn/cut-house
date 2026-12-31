@@ -36,6 +36,31 @@ export function SiteOpening({
   const pathname = usePathname();
   const clipRef = useRef<HTMLVideoElement>(null);
   const taglineRef = useRef<HTMLParagraphElement>(null);
+  const logoRef = useRef<HTMLParagraphElement>(null);
+
+  // Sit the logo's letters exactly on the border: measure, in this browser's
+  // own Helvetica, how far the ink starts from the text box's left edge and
+  // how far the baseline sits above its bottom. In em, so they hold at any
+  // screen size.
+  useLayoutEffect(() => {
+    const logo = logoRef.current;
+    if (!logo) return;
+    const context = document.createElement("canvas").getContext("2d");
+    if (!context) return;
+    const style = getComputedStyle(logo);
+    const size = parseFloat(style.fontSize);
+    if (!size) return;
+    context.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
+    context.letterSpacing = style.letterSpacing;
+    const metrics = context.measureText(logo.textContent ?? "");
+    const inkLeft = -metrics.actualBoundingBoxLeft;
+    const drop =
+      metrics.fontBoundingBoxDescent - Math.max(0, metrics.actualBoundingBoxDescent);
+    if (Number.isFinite(inkLeft) && Number.isFinite(drop)) {
+      logo.style.setProperty("--logo-ink-left", `${inkLeft / size}em`);
+      logo.style.setProperty("--logo-drop", `${drop / size}em`);
+    }
+  }, []);
 
   useLayoutEffect(() => {
     if (hasSiteIntroPlayed()) return;
@@ -115,10 +140,7 @@ export function SiteOpening({
           {tagline}
         </p>
         {/* The logo, large and still in the card's bottom-left corner. */}
-        <p
-          className="site-opening-logo"
-          aria-hidden
-        >
+        <p ref={logoRef} className="site-opening-logo" aria-hidden>
           {name}
         </p>
       </div>

@@ -388,10 +388,17 @@ html[data-site-intro="lift"] .site-opening-backdrop {
   display: block;
 }
 
-/* The logo, large and still in the card's bottom-left corner, sitting on
-   the border; it lifts away with the card. Light over a playing clip, dark
-   on the plain white card. */
+/* The logo, large and still in the card's bottom-left corner, its letters
+   touching the white border on the left and at the baseline; it lifts away
+   with the card. Light over a playing clip, dark on the plain white card.
+
+   --logo-ink-left and --logo-drop are how far the letters sit in from the
+   text box's left edge and up from its bottom. SiteOpening measures them in
+   the visitor's own browser, since every system's Helvetica differs a
+   little; the values here are close for Helvetica on a Mac. */
 .site-opening-logo {
+  --logo-ink-left: 0.05em;
+  --logo-drop: 0.22em;
   position: absolute;
   left: var(--spacing-opening-border);
   bottom: var(--spacing-opening-border);
@@ -399,10 +406,9 @@ html[data-site-intro="lift"] .site-opening-backdrop {
   margin: 0;
   white-space: nowrap;
   font-size: max(3rem, 8.5vw);
-  line-height: 0.74;
+  line-height: normal;
   letter-spacing: -0.03em;
-  /* Optical: Helvetica's C sits a touch in from its box. */
-  translate: -0.04em 0;
+  translate: calc(-1 * var(--logo-ink-left)) var(--logo-drop);
   color: var(--color-ink);
   pointer-events: none;
 }
