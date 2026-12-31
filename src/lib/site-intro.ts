@@ -4,9 +4,9 @@ export const SITE_INTRO_GRID_CLASS = "site-intro-grid";
 /** Set on <html> once the grid's loops may start under the opening card. */
 export const SITE_INTRO_WARM_ATTR = "data-site-intro-warm";
 
-/** Desktop: the loops start this long before the card lifts, so they are
- *  already playing as it slides away. */
-export const SITE_INTRO_WARM_LEAD_MS = 2000;
+/** Desktop: the loops load this long before the card lifts, and show their
+ *  first frame under it; they play once it has gone. */
+export const SITE_INTRO_WARM_LEAD_MS = 3000;
 
 /**
  * "splash": the opening card covers the page: the clip in a white border with
