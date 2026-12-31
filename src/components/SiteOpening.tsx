@@ -27,7 +27,7 @@ import {
 /** How far the logo's baseline sits below the border's inner edge, in em. */
 const LOGO_BLEED_EM = 0.03;
 /** Then lifted back by this much, so the round C is not buried. */
-const LOGO_RAISE_PX = 1.5;
+const LOGO_RAISE_PX = 2.5;
 
 export function SiteOpening({
   tagline,
