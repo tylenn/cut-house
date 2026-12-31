@@ -59,7 +59,7 @@ export const siteSettings = defineType({
       type: "file",
       group: "brand",
       description:
-        "Plays behind the tagline the first time someone opens the site, then fades into the page. Keep it small: a few seconds, no sound, 720p or lower, MP4. Leave empty for plain white.",
+        "Plays inside a thin white border behind the tagline and \"Cut House\" the first time someone opens the site, then slides up to reveal the page. Keep it small: about 6 seconds, no sound, 1080p or lower, MP4. Leave empty for a plain white card.",
       options: { accept: "video/mp4,video/webm" },
     }),
     defineField({

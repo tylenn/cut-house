@@ -1,56 +1,48 @@
 export const SITE_INTRO_KEY = "site-intro-played";
 export const SITE_INTRO_GRID_CLASS = "site-intro-grid";
 
-export type SiteIntroPhase = "splash" | "grid" | "chrome";
+/**
+ * "splash": the opening card covers the page: the clip in a white border with
+ * the tagline over it. "lift": the page is put in place underneath, still
+ * covered, and a moment later the card, tagline and all, slides up off the
+ * screen. ("grid" and "chrome" are the older staged page reveal, kept for the
+ * styles that still key on them.)
+ */
+export type SiteIntroPhase = "splash" | "lift" | "grid" | "chrome";
 
-/** Plain white before the tagline starts in — keep in sync with globals.css. */
+/** The card alone, clip fading in, before the tagline — keep in sync with
+ *  globals.css. */
 export const SITE_INTRO_TAGLINE_IN_DELAY_MS = 400;
 
 /** Tagline left-to-right reveal — keep in sync with globals.css. */
 export const SITE_INTRO_TAGLINE_IN_DURATION_MS = 3000;
 
-/** How long the tagline sits fully visible. */
+/** How long the tagline holds on the film before the card lifts. */
 export const SITE_INTRO_TAGLINE_HOLD_MS = 2100;
 
-/** Tagline fade-out to white — keep in sync with globals.css. */
-export const SITE_INTRO_TAGLINE_OUT_DURATION_MS = 640;
+/** The page is put in place under the card this long before it moves, so the
+ *  page's own work is done before the slide starts — keep in sync with
+ *  globals.css. */
+export const SITE_INTRO_LIFT_SETTLE_MS = 300;
 
-export const SITE_INTRO_TAGLINE_OUT_AT_MS =
+/** The card slides up off the screen — keep in sync with globals.css. */
+export const SITE_INTRO_LIFT_DURATION_MS = 800;
+
+/** The page is put in place under the card. */
+export const SITE_INTRO_PAGE_AT_MS =
   SITE_INTRO_TAGLINE_IN_DELAY_MS +
   SITE_INTRO_TAGLINE_IN_DURATION_MS +
-  SITE_INTRO_TAGLINE_HOLD_MS;
+  SITE_INTRO_TAGLINE_HOLD_MS -
+  SITE_INTRO_LIFT_SETTLE_MS;
 
-/** Full-white beat after the tagline is gone. */
-export const SITE_INTRO_WHITE_HOLD_MS = 480;
-
-/** Opening page fade — keep in sync with globals.css. */
-export const SITE_INTRO_OPENING_GRID_DURATION_MS = 1300;
-export const SITE_INTRO_OPENING_CHROME_DURATION_MS = 950;
-export const SITE_INTRO_OPENING_STAGGER_GRID_MS = 90;
-export const SITE_INTRO_OPENING_STAGGER_CHROME_MS = 180;
-export const SITE_INTRO_OPENING_CHROME_STEP_MS = 35;
-
-/** Max `--i` on rail/footer chrome during the intro (nav + meta + footer). */
-export const SITE_INTRO_OPENING_CHROME_ITEM_COUNT = 5;
-
-/** Page reveal begins after the tagline sequence finishes. */
-export const SITE_INTRO_PAGE_AT_MS =
-  SITE_INTRO_TAGLINE_OUT_AT_MS +
-  SITE_INTRO_TAGLINE_OUT_DURATION_MS +
-  SITE_INTRO_WHITE_HOLD_MS;
-
-/** Drop intro attributes once the staggered page fade has finished. */
+/** Drop the intro attributes once the card is off the screen. */
 export function getSiteIntroDoneAtMs(): number {
-  const gridEnd =
-    SITE_INTRO_OPENING_STAGGER_GRID_MS + SITE_INTRO_OPENING_GRID_DURATION_MS;
-
-  const chromeEnd =
-    SITE_INTRO_OPENING_STAGGER_CHROME_MS +
-    Math.max(0, SITE_INTRO_OPENING_CHROME_ITEM_COUNT - 1) *
-      SITE_INTRO_OPENING_CHROME_STEP_MS +
-    SITE_INTRO_OPENING_CHROME_DURATION_MS;
-
-  return SITE_INTRO_PAGE_AT_MS + Math.max(gridEnd, chromeEnd) + 100;
+  return (
+    SITE_INTRO_PAGE_AT_MS +
+    SITE_INTRO_LIFT_SETTLE_MS +
+    SITE_INTRO_LIFT_DURATION_MS +
+    100
+  );
 }
 
 export function hasSiteIntroPlayed(): boolean {
