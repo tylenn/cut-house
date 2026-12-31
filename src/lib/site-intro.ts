@@ -11,16 +11,16 @@ export type SiteIntroPhase = "splash" | "lift" | "grid" | "chrome";
 
 /** The card alone, clip fading in, before the tagline — keep in sync with
  *  globals.css. */
-export const SITE_INTRO_TAGLINE_IN_DELAY_MS = 400;
+export const SITE_INTRO_TAGLINE_IN_DELAY_MS = 200;
 
 /** Tagline left-to-right reveal — keep in sync with globals.css. */
-export const SITE_INTRO_TAGLINE_IN_DURATION_MS = 2400;
+export const SITE_INTRO_TAGLINE_IN_DURATION_MS = 1400;
 
 /** How long the tagline sits fully visible. */
-export const SITE_INTRO_TAGLINE_HOLD_MS = 1100;
+export const SITE_INTRO_TAGLINE_HOLD_MS = 500;
 
 /** Tagline fade-out — keep in sync with globals.css. */
-export const SITE_INTRO_TAGLINE_OUT_DURATION_MS = 640;
+export const SITE_INTRO_TAGLINE_OUT_DURATION_MS = 400;
 
 export const SITE_INTRO_TAGLINE_OUT_AT_MS =
   SITE_INTRO_TAGLINE_IN_DELAY_MS +
@@ -30,14 +30,14 @@ export const SITE_INTRO_TAGLINE_OUT_AT_MS =
 /** The wordmark fades in just after the tagline has gone — keep in sync with
  *  globals.css. */
 export const SITE_INTRO_WORDMARK_IN_AT_MS =
-  SITE_INTRO_TAGLINE_OUT_AT_MS + SITE_INTRO_TAGLINE_OUT_DURATION_MS + 120;
-export const SITE_INTRO_WORDMARK_IN_DURATION_MS = 900;
+  SITE_INTRO_TAGLINE_OUT_AT_MS + SITE_INTRO_TAGLINE_OUT_DURATION_MS + 60;
+export const SITE_INTRO_WORDMARK_IN_DURATION_MS = 600;
 
 /** How long the wordmark holds before the card lifts. */
-export const SITE_INTRO_WORDMARK_HOLD_MS = 1500;
+export const SITE_INTRO_WORDMARK_HOLD_MS = 700;
 
 /** The card slides up off the screen — keep in sync with globals.css. */
-export const SITE_INTRO_LIFT_DURATION_MS = 900;
+export const SITE_INTRO_LIFT_DURATION_MS = 700;
 
 /** The card starts to lift, uncovering the page. */
 export const SITE_INTRO_PAGE_AT_MS =

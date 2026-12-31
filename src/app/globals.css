@@ -104,17 +104,17 @@
   --stagger-opening-chrome-step: 35ms;
   /* The card alone first (the clip fading in), then the tagline. Keep these
      in sync with lib/site-intro.ts. */
-  --delay-opening-tagline-in: 400ms;
+  --delay-opening-tagline-in: 200ms;
   /* Left-to-right reveal. */
-  --duration-opening-tagline-in: 2400ms;
-  /* Delay + reveal + a 1100ms hold. */
-  --delay-opening-tagline-out: 3900ms;
-  --duration-opening-tagline-out: 640ms;
+  --duration-opening-tagline-in: 1400ms;
+  /* Delay + reveal + a 500ms hold. */
+  --delay-opening-tagline-out: 2100ms;
+  --duration-opening-tagline-out: 400ms;
   /* The wordmark, just after the tagline has gone. */
-  --delay-opening-wordmark-in: 4660ms;
-  --duration-opening-wordmark-in: 900ms;
+  --delay-opening-wordmark-in: 2560ms;
+  --duration-opening-wordmark-in: 600ms;
   /* The card sliding up off the screen. */
-  --duration-opening-lift: 900ms;
+  --duration-opening-lift: 700ms;
   /* The white border round the clip. */
   --spacing-opening-border: 4px;
 }
