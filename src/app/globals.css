@@ -102,13 +102,21 @@
   --stagger-opening-grid-at: 90ms;
   --stagger-opening-chrome-at: 180ms;
   --stagger-opening-chrome-step: 35ms;
-  /* Plain white first, then the tagline. */
+  /* The card alone first (the clip fading in), then the tagline. Keep these
+     in sync with lib/site-intro.ts. */
   --delay-opening-tagline-in: 400ms;
   /* Left-to-right reveal. */
-  --duration-opening-tagline-in: 3000ms;
-  /* Delay + reveal + a 2100ms hold. */
-  --delay-opening-tagline-out: 5500ms;
+  --duration-opening-tagline-in: 2400ms;
+  /* Delay + reveal + a 1100ms hold. */
+  --delay-opening-tagline-out: 3900ms;
   --duration-opening-tagline-out: 640ms;
+  /* The wordmark, just after the tagline has gone. */
+  --delay-opening-wordmark-in: 4660ms;
+  --duration-opening-wordmark-in: 900ms;
+  /* The card sliding up off the screen. */
+  --duration-opening-lift: 900ms;
+  /* The white border round the clip. */
+  --spacing-opening-border: 4px;
 }
 
 /* Neue Haas Grotesk Display, Regular — for now only from a copy installed on
@@ -384,8 +392,65 @@
   pointer-events: none;
 }
 
-html[data-site-intro="splash"] .site-opening-backdrop {
+html[data-site-intro="splash"] .site-opening-backdrop,
+html[data-site-intro="lift"] .site-opening-backdrop {
   display: block;
+}
+
+/* Lifting: the page is already in place underneath; the card, clip and
+   wordmark together slide up off the top, over everything. */
+html[data-site-intro="lift"] .site-opening-backdrop {
+  z-index: 60;
+  animation: site-opening-lift var(--duration-opening-lift)
+    var(--ease-in-out-firm) both;
+}
+
+@keyframes site-opening-lift {
+  to {
+    translate: 0 -100%;
+  }
+}
+
+/* The wordmark, large at the centre of the card once the tagline has gone. */
+.site-opening-wordmark {
+  position: absolute;
+  top: var(--site-opening-y);
+  left: 50%;
+  margin: 0;
+  translate: -50% -50%;
+  white-space: nowrap;
+  font-size: clamp(2rem, 3.5vw, 4.5rem);
+  line-height: 1;
+  letter-spacing: -0.01em;
+  color: var(--color-ink);
+  opacity: 0;
+  animation: site-opening-wordmark-in var(--duration-opening-wordmark-in)
+    var(--ease-reveal) var(--delay-opening-wordmark-in) both;
+}
+
+.site-opening-backdrop[data-on-clip] .site-opening-wordmark {
+  color: var(--color-page);
+}
+
+@keyframes site-opening-wordmark-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-site-intro="lift"] .site-opening-backdrop {
+    animation-name: site-opening-fade;
+  }
+}
+
+@keyframes site-opening-fade {
+  to {
+    opacity: 0;
+  }
 }
 
 @media (min-width: 768px) {
@@ -764,14 +829,14 @@ html[data-site-intro="splash"] .site-chrome {
   }
 }
 
-/* Opening clip, behind the tagline. SiteOpening sets data-state: "ready"
-   once it is actually playing, "out" as the page reveals. A playing clip
-   keeps the backdrop up, see-through, so it dissolves over the page. */
+/* Opening clip, behind the tagline and wordmark. SiteOpening sets
+   data-state="ready" once it is actually playing. */
 .site-opening-clip {
   position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
+  /* The card's white shows round it as a thin border. */
+  inset: var(--spacing-opening-border);
+  width: calc(100% - 2 * var(--spacing-opening-border));
+  height: calc(100% - 2 * var(--spacing-opening-border));
   object-fit: cover;
   opacity: 0;
   transition: opacity var(--duration-opening-tagline-in) var(--ease-reveal);
@@ -779,15 +844,6 @@ html[data-site-intro="splash"] .site-chrome {
 
 .site-opening-clip[data-state="ready"] {
   opacity: 1;
-}
-
-.site-opening-clip[data-state="out"] {
-  transition-duration: var(--duration-opening-grid);
-}
-
-.site-opening-backdrop[data-clip="fading"] {
-  display: block;
-  background: transparent;
 }
 
 .site-opening-tagline[data-on-clip] {
