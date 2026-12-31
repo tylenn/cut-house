@@ -107,14 +107,11 @@
   --delay-opening-tagline-in: 200ms;
   /* Left-to-right reveal. */
   --duration-opening-tagline-in: 1400ms;
-  /* Delay + reveal + a 500ms hold. */
-  --delay-opening-tagline-out: 2100ms;
-  --duration-opening-tagline-out: 400ms;
-  /* The wordmark, just after the tagline has gone. */
-  --delay-opening-wordmark-in: 2560ms;
-  --duration-opening-wordmark-in: 600ms;
-  /* The card sliding up off the screen. */
-  --duration-opening-lift: 700ms;
+  /* The card sliding up off the screen, a moment after the page is put in
+     place under it. */
+  --delay-opening-lift: 300ms;
+  --duration-opening-lift: 800ms;
+  --ease-opening-lift: cubic-bezier(0.6, 0, 0.2, 1);
   /* The white border round the clip. */
   --spacing-opening-border: 4px;
 }
@@ -271,12 +268,6 @@
   }
 }
 
-@keyframes site-splash-tagline-out {
-  to {
-    opacity: 0;
-  }
-}
-
 @keyframes site-grid-in {
   from {
     opacity: 0;
@@ -397,47 +388,29 @@ html[data-site-intro="lift"] .site-opening-backdrop {
   display: block;
 }
 
-/* Lifting: the page is already in place underneath; the card, clip and
-   wordmark together slide up off the top, over everything. */
+/* The card is its own layer from the start, so sliding it costs the browser
+   nothing but moving that layer. */
+.site-opening-backdrop {
+  will-change: transform;
+  backface-visibility: hidden;
+  contain: layout paint;
+}
+
+/* Lifting: the page is put in place underneath, still covered, and a moment
+   later the card, clip and tagline together slide up off the top, over
+   everything. */
 html[data-site-intro="lift"] .site-opening-backdrop {
   z-index: 60;
   animation: site-opening-lift var(--duration-opening-lift)
-    var(--ease-in-out-firm) both;
+    var(--ease-opening-lift) var(--delay-opening-lift) both;
 }
 
 @keyframes site-opening-lift {
-  to {
-    translate: 0 -100%;
-  }
-}
-
-/* The wordmark, large at the centre of the card once the tagline has gone. */
-.site-opening-wordmark {
-  position: absolute;
-  top: var(--site-opening-y);
-  left: 50%;
-  margin: 0;
-  translate: -50% -50%;
-  white-space: nowrap;
-  font-size: clamp(2rem, 3.5vw, 4.5rem);
-  line-height: 1;
-  letter-spacing: -0.01em;
-  color: var(--color-ink);
-  opacity: 0;
-  animation: site-opening-wordmark-in var(--duration-opening-wordmark-in)
-    var(--ease-reveal) var(--delay-opening-wordmark-in) both;
-}
-
-.site-opening-backdrop[data-on-clip] .site-opening-wordmark {
-  color: var(--color-page);
-}
-
-@keyframes site-opening-wordmark-in {
   from {
-    opacity: 0;
+    transform: translate3d(0, 0, 0);
   }
   to {
-    opacity: 1;
+    transform: translate3d(0, -100%, 0);
   }
 }
 
@@ -801,11 +774,13 @@ html[data-site-intro="splash"] .site-chrome {
   }
 }
 
+/* Inside the card (the card is fixed over the screen), so it rides up with
+   the film when the card lifts. */
 .site-opening-tagline {
-  position: fixed;
+  position: absolute;
   top: var(--site-opening-y);
   left: 50%;
-  z-index: 45;
+  z-index: 1;
   display: none;
   width: min(68ch, calc(100% - 2 * var(--spacing-edge)));
   margin: 0;
@@ -855,7 +830,8 @@ html[data-site-intro="splash"] .site-chrome-mobile {
   visibility: hidden;
 }
 
-html[data-site-intro="splash"] .site-opening-tagline {
+html[data-site-intro="splash"] .site-opening-tagline,
+html[data-site-intro="lift"] .site-opening-tagline {
   display: block;
   -webkit-mask-image: linear-gradient(90deg, #000 33.33%, transparent 66.67%);
   mask-image: linear-gradient(90deg, #000 33.33%, transparent 66.67%);
@@ -863,11 +839,9 @@ html[data-site-intro="splash"] .site-opening-tagline {
   mask-size: 300% 100%;
   -webkit-mask-repeat: no-repeat;
   mask-repeat: no-repeat;
-  animation:
-    site-splash-tagline-in var(--duration-opening-tagline-in)
-      var(--ease-in-out-firm) var(--delay-opening-tagline-in) both,
-    site-splash-tagline-out var(--duration-opening-tagline-out) var(--ease-reveal)
-      var(--delay-opening-tagline-out) forwards;
+  /* Revealed left to right, then held until the card lifts it away. */
+  animation: site-splash-tagline-in var(--duration-opening-tagline-in)
+    var(--ease-in-out-firm) var(--delay-opening-tagline-in) both;
 }
 
 html[data-site-intro="splash"] .site-opening-menu-toggle {

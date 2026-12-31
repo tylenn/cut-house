@@ -16,9 +16,9 @@ import {
  * Once-per-session opening on the home page, phones and desktop alike.
  *
  * A card covers the page: the opening clip (set in the Studio) inside a thin
- * white border, with the tagline revealed left to right over it. The tagline
- * fades, the wordmark fades in large at the centre, then the whole card slides
- * up off the screen and the page is simply there underneath.
+ * white border, with the tagline revealed left to right over it and held.
+ * Then the whole card, tagline and all, slides up off the screen and the page
+ * is simply there underneath.
  *
  * The clip is fetched only when the opening runs, and shown only once it is
  * playing. A blocked autoplay (iPhone Low Power Mode) or a slow network
@@ -26,15 +26,12 @@ import {
  */
 export function SiteOpening({
   tagline,
-  name,
   clipUrl,
 }: {
   tagline: string;
-  name: string;
   clipUrl?: string;
 }) {
   const pathname = usePathname();
-  const backdropRef = useRef<HTMLDivElement>(null);
   const clipRef = useRef<HTMLVideoElement>(null);
   const taglineRef = useRef<HTMLParagraphElement>(null);
 
@@ -60,13 +57,11 @@ export function SiteOpening({
 
     if (!document.documentElement.dataset.siteIntro) return;
 
-    const backdrop = backdropRef.current;
     const clip = clipRef.current;
     const onPlaying = () => {
       if (!clip) return;
       clip.dataset.state = "ready";
       // Light type over the film; dark stays for the plain white card.
-      backdrop?.setAttribute("data-on-clip", "");
       taglineRef.current?.setAttribute("data-on-clip", "");
     };
     if (clip) {
@@ -76,7 +71,8 @@ export function SiteOpening({
       void clip.play().catch(() => {});
     }
 
-    // The page is put in place, still covered, and the card lifts off it.
+    // The page is put in place, still covered; the card lifts off it a
+    // moment later (see .site-opening-backdrop in globals.css).
     const toPage = window.setTimeout(() => {
       setSiteIntroPhase("lift");
     }, SITE_INTRO_PAGE_AT_MS);
@@ -97,11 +93,12 @@ export function SiteOpening({
 
   return (
     <>
-      <div ref={backdropRef} className="site-opening-backdrop" aria-hidden>
+      <div className="site-opening-backdrop">
         {clipUrl && pathname === "/" ? (
           // preload="none": nothing is fetched unless the opening plays it.
           <video
             ref={clipRef}
+            aria-hidden
             className="site-opening-clip"
             src={clipUrl}
             muted
@@ -110,11 +107,11 @@ export function SiteOpening({
             preload="none"
           />
         ) : null}
-        <p className="site-opening-wordmark">{name}</p>
+        {/* Inside the card, so it rides up with the film. */}
+        <p ref={taglineRef} className="site-opening-tagline">
+          {tagline}
+        </p>
       </div>
-      <p ref={taglineRef} className="site-opening-tagline">
-        {tagline}
-      </p>
     </>
   );
 }

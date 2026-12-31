@@ -125,13 +125,15 @@ export function ProjectMedia({
   );
 }
 
-/** True while the opening splash hides the grid — IO waits so tiles still mount. */
+/** True while the opening card covers the grid, lifting included: loops wait
+ *  until it has gone, so they do not start loading during the slide. */
 function useSiteIntroSplash(): boolean {
   return useSyncExternalStore(subscribeSiteIntroSplash, getSiteIntroSplash, () => false);
 }
 
 function getSiteIntroSplash(): boolean {
-  return document.documentElement.dataset.siteIntro === "splash";
+  const phase = document.documentElement.dataset.siteIntro;
+  return phase === "splash" || phase === "lift";
 }
 
 function subscribeSiteIntroSplash(onStoreChange: () => void): () => void {

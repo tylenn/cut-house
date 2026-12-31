@@ -2,10 +2,11 @@ export const SITE_INTRO_KEY = "site-intro-played";
 export const SITE_INTRO_GRID_CLASS = "site-intro-grid";
 
 /**
- * "splash": the opening card covers the page: the clip in a white border, the
- * tagline, then the wordmark. "lift": the page is in place underneath and the
- * card slides up off the screen. ("grid" and "chrome" are the older staged
- * page reveal, kept for the styles that still key on them.)
+ * "splash": the opening card covers the page: the clip in a white border with
+ * the tagline over it. "lift": the page is put in place underneath, still
+ * covered, and a moment later the card, tagline and all, slides up off the
+ * screen. ("grid" and "chrome" are the older staged page reveal, kept for the
+ * styles that still key on them.)
  */
 export type SiteIntroPhase = "splash" | "lift" | "grid" | "chrome";
 
@@ -16,38 +17,32 @@ export const SITE_INTRO_TAGLINE_IN_DELAY_MS = 200;
 /** Tagline left-to-right reveal — keep in sync with globals.css. */
 export const SITE_INTRO_TAGLINE_IN_DURATION_MS = 1400;
 
-/** How long the tagline sits fully visible. */
-export const SITE_INTRO_TAGLINE_HOLD_MS = 500;
+/** How long the tagline holds on the film before the card lifts. */
+export const SITE_INTRO_TAGLINE_HOLD_MS = 3260;
 
-/** Tagline fade-out — keep in sync with globals.css. */
-export const SITE_INTRO_TAGLINE_OUT_DURATION_MS = 400;
-
-export const SITE_INTRO_TAGLINE_OUT_AT_MS =
-  SITE_INTRO_TAGLINE_IN_DELAY_MS +
-  SITE_INTRO_TAGLINE_IN_DURATION_MS +
-  SITE_INTRO_TAGLINE_HOLD_MS;
-
-/** The wordmark fades in just after the tagline has gone — keep in sync with
+/** The page is put in place under the card this long before it moves, so the
+ *  page's own work is done before the slide starts — keep in sync with
  *  globals.css. */
-export const SITE_INTRO_WORDMARK_IN_AT_MS =
-  SITE_INTRO_TAGLINE_OUT_AT_MS + SITE_INTRO_TAGLINE_OUT_DURATION_MS + 60;
-export const SITE_INTRO_WORDMARK_IN_DURATION_MS = 600;
-
-/** How long the wordmark holds before the card lifts. */
-export const SITE_INTRO_WORDMARK_HOLD_MS = 1700;
+export const SITE_INTRO_LIFT_SETTLE_MS = 300;
 
 /** The card slides up off the screen — keep in sync with globals.css. */
-export const SITE_INTRO_LIFT_DURATION_MS = 700;
+export const SITE_INTRO_LIFT_DURATION_MS = 800;
 
-/** The card starts to lift, uncovering the page. */
+/** The page is put in place under the card. */
 export const SITE_INTRO_PAGE_AT_MS =
-  SITE_INTRO_WORDMARK_IN_AT_MS +
-  SITE_INTRO_WORDMARK_IN_DURATION_MS +
-  SITE_INTRO_WORDMARK_HOLD_MS;
+  SITE_INTRO_TAGLINE_IN_DELAY_MS +
+  SITE_INTRO_TAGLINE_IN_DURATION_MS +
+  SITE_INTRO_TAGLINE_HOLD_MS -
+  SITE_INTRO_LIFT_SETTLE_MS;
 
 /** Drop the intro attributes once the card is off the screen. */
 export function getSiteIntroDoneAtMs(): number {
-  return SITE_INTRO_PAGE_AT_MS + SITE_INTRO_LIFT_DURATION_MS + 100;
+  return (
+    SITE_INTRO_PAGE_AT_MS +
+    SITE_INTRO_LIFT_SETTLE_MS +
+    SITE_INTRO_LIFT_DURATION_MS +
+    100
+  );
 }
 
 export function hasSiteIntroPlayed(): boolean {
