@@ -114,7 +114,7 @@
   --duration-opening-lift: 800ms;
   --ease-opening-lift: cubic-bezier(0.6, 0, 0.2, 1);
   /* The white border round the clip. */
-  --spacing-opening-border: 4px;
+  --spacing-opening-border: 6px;
 }
 
 /* Neue Haas Grotesk Display, Regular — for now only from a copy installed on
@@ -143,6 +143,9 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     --spacing-edge: 1rem;
+    /* Where the browser shows a scrollbar: a plain grey thumb on a clear
+       track, without the track's thin border line. */
+    scrollbar-color: #c1c1c1 transparent;
   }
 
   @media (min-width: 768px) {
@@ -391,30 +394,40 @@ html[data-site-intro="lift"] .site-opening-backdrop {
   display: block;
 }
 
-/* The logo, large and still in the card's bottom-left corner, its letters
-   touching the white border on the left and bleeding just into it at the
-   bottom; it lifts away
-   with the card. Light over a playing clip, dark on the plain white card.
-
-   --logo-ink-left and --logo-drop are how far the letters sit in from the
-   text box's left edge and up from its bottom. SiteOpening measures them in
-   the visitor's own browser, since every system's Helvetica differs a
-   little; the values here are close for Helvetica on a Mac. */
+/* The logo, in white over the film, laid exactly over the site's own logo
+   (SiteOpening copies its place and type). As the card lifts, the logo holds
+   still against it, so the card's bottom edge wipes it away and uncovers the
+   site's black logo beneath, in the same spot. Dark on the plain white card. */
 .site-opening-logo {
-  --logo-ink-left: 0.05em;
-  --logo-drop: 0.22em;
   position: absolute;
-  left: var(--spacing-opening-border);
-  bottom: var(--spacing-opening-border);
+  top: 0;
+  left: var(--spacing-edge);
   z-index: 1;
   margin: 0;
   white-space: nowrap;
-  font-size: max(3rem, 8.5vw);
-  line-height: normal;
-  letter-spacing: -0.03em;
-  translate: calc(-1 * var(--logo-ink-left)) var(--logo-drop);
   color: var(--color-ink);
   pointer-events: none;
+}
+
+html[data-site-intro="lift"] .site-opening-logo {
+  animation: site-opening-hold var(--duration-opening-lift)
+    var(--ease-opening-lift) var(--delay-opening-lift) both;
+}
+
+/* The exact opposite of the card's lift, so the two cancel out. */
+@keyframes site-opening-hold {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(0, var(--opening-card-height, 100vh), 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-site-intro="lift"] .site-opening-logo {
+    animation: none;
+  }
 }
 
 .site-opening-backdrop[data-on-clip] .site-opening-logo {
@@ -847,21 +860,54 @@ html[data-site-intro="splash"] .site-chrome {
   height: calc(100% - 2 * var(--spacing-opening-border));
   object-fit: cover;
   opacity: 0;
-  transition: opacity var(--duration-opening-tagline-in) var(--ease-reveal);
+  /* Fades up out of the black frame, the same soft wash it once had from
+     white. */
+  transition: opacity 2000ms var(--ease-reveal);
 }
 
 .site-opening-clip[data-state="ready"] {
   opacity: 1;
 }
 
+/* Tablets and desktops, with a clip set: where the browser shows a scrollbar
+   (a Mac set to always show them, or a mouse plugged in), it goes dark while
+   the film is up, so its white track does not read as a thicker border on
+   the right. It turns back to normal once the card has gone. */
+@media (min-width: 768px) {
+  html[data-site-intro="splash"]:has(.site-opening-backdrop[data-has-clip]),
+  html[data-site-intro="lift"]:has(.site-opening-backdrop[data-has-clip]) {
+    scrollbar-color: #5a5a5a #1c1c1c;
+  }
+}
+
+/* Tablets and desktops, with a clip set: the card is the film's frame from
+   the very first paint, black inside the white border with white type, and
+   the clip fades up out of the black over 2s once it is playing. No white wash, and
+   the type never switches colour. */
+@media (min-width: 768px) {
+  .site-opening-backdrop[data-has-clip]::before {
+    content: "";
+    position: absolute;
+    inset: var(--spacing-opening-border);
+    background: #000;
+  }
+
+  .site-opening-backdrop[data-has-clip] .site-opening-tagline,
+  .site-opening-backdrop[data-has-clip] .site-opening-logo {
+    color: var(--color-page);
+  }
+}
+
 /* Phones: a slower reveal, and a soft, even fade into the site, rather than
    the quick-start curve desktop uses. Keep in sync with lib/site-intro.ts. */
 @media (max-width: 767.98px) {
   :root {
+    /* The tagline starts in almost at once. */
+    --delay-opening-tagline-in: 100ms;
     --duration-opening-tagline-in: 3600ms;
-    /* The tagline fades out at 4.1s, just after its reveal; the page fades
+    /* The tagline fades out at 3.8s, just after its reveal; the page fades
        in right after. */
-    --delay-opening-tagline-out: 4100ms;
+    --delay-opening-tagline-out: 3800ms;
     --duration-opening-tagline-out: 700ms;
     --duration-opening-grid: 1800ms;
     --duration-opening-chrome: 1350ms;

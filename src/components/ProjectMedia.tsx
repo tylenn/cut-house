@@ -3,6 +3,8 @@
 import Image from "next/image";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 
+import { SITE_INTRO_WARM_ATTR } from "@/lib/site-intro";
+
 type Props = {
   /** Static frame. Always rendered; the loop fades in on top once it arrives. */
   posterUrl: string;
@@ -39,11 +41,11 @@ export function ProjectMedia({
   const [ready, setReady] = useState(false);
 
   const isVideo = loopUrl ? /\.(mp4|webm)($|\?)/i.test(loopUrl) : false;
-  const introSplash = useSiteIntroSplash();
+  const introGate = useSiteIntroGate();
 
   useEffect(() => {
     const frame = frameRef.current;
-    if (!frame || !loopUrl || introSplash) return;
+    if (!frame || !loopUrl || introGate === "wait") return;
 
     const observer = new IntersectionObserver(
       ([entry]) => {
@@ -51,7 +53,7 @@ export function ProjectMedia({
         if (entry.isIntersecting) {
           setMounted(true);
           // Mounting starts playback once; coming back on screen has to ask again.
-          if (video) void video.play().catch(() => {});
+          if (video && introGate === "play") void video.play().catch(() => {});
         } else {
           video?.pause();
         }
@@ -62,14 +64,14 @@ export function ProjectMedia({
 
     observer.observe(frame);
     return () => observer.disconnect();
-  }, [loopUrl, introSplash]);
+  }, [loopUrl, introGate]);
 
   useEffect(() => {
-    if (!mounted || !isVideo) return;
+    if (!mounted || !isVideo || introGate !== "play") return;
     videoRef.current?.play().catch(() => {
       // Refused (low power mode, data saver). The poster underneath is fine.
     });
-  }, [mounted, isVideo]);
+  }, [mounted, isVideo, introGate]);
 
   return (
     <div
@@ -100,8 +102,9 @@ export function ProjectMedia({
               muted
               loop
               playsInline
-              preload="metadata"
-              autoPlay
+              // Under the opening card: load fully, show the first frame, but
+              // do not play until the card has gone.
+              preload={introGate === "load" ? "auto" : "metadata"}
               aria-hidden
               onLoadedData={() => setReady(true)}
               className="h-full w-full object-cover"
@@ -125,23 +128,33 @@ export function ProjectMedia({
   );
 }
 
-/** True while the opening card covers the grid, lifting included: loops wait
- *  until it has gone, so they do not start loading during the slide. */
-function useSiteIntroSplash(): boolean {
-  return useSyncExternalStore(subscribeSiteIntroSplash, getSiteIntroSplash, () => false);
+/**
+ * How the opening card lets the grid's loops go:
+ * - "wait": the card covers the grid; nothing loads yet.
+ * - "load": SiteOpening has marked the page warm, a few seconds before the
+ *   card lifts. Loops load and show their first frame under the card, but
+ *   hold still, so no video is decoding while the card slides.
+ * - "play": the card has gone (or there is no opening); loops play.
+ */
+type IntroGate = "wait" | "load" | "play";
+
+function useSiteIntroGate(): IntroGate {
+  return useSyncExternalStore(subscribeSiteIntroGate, getSiteIntroGate, () => "play");
 }
 
-function getSiteIntroSplash(): boolean {
-  const phase = document.documentElement.dataset.siteIntro;
-  return phase === "splash" || phase === "lift";
+function getSiteIntroGate(): IntroGate {
+  const root = document.documentElement;
+  const phase = root.dataset.siteIntro;
+  if (phase !== "splash" && phase !== "lift") return "play";
+  return root.hasAttribute(SITE_INTRO_WARM_ATTR) ? "load" : "wait";
 }
 
-function subscribeSiteIntroSplash(onStoreChange: () => void): () => void {
+function subscribeSiteIntroGate(onStoreChange: () => void): () => void {
   const root = document.documentElement;
   const observer = new MutationObserver(onStoreChange);
   observer.observe(root, {
     attributes: true,
-    attributeFilter: ["data-site-intro"],
+    attributeFilter: ["data-site-intro", SITE_INTRO_WARM_ATTR],
   });
   return () => observer.disconnect();
 }
