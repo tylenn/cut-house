@@ -114,7 +114,7 @@
   --duration-opening-lift: 800ms;
   --ease-opening-lift: cubic-bezier(0.6, 0, 0.2, 1);
   /* The white border round the clip. */
-  --spacing-opening-border: 4px;
+  --spacing-opening-border: 6px;
 }
 
 /* Neue Haas Grotesk Display, Regular — for now only from a copy installed on
