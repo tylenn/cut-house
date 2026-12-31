@@ -26,6 +26,8 @@ import {
  */
 /** How far the logo's baseline sits below the border's inner edge, in em. */
 const LOGO_BLEED_EM = 0.03;
+/** Then lifted back by this much, so the round C is not buried. */
+const LOGO_RAISE_PX = 1.5;
 
 export function SiteOpening({
   tagline,
@@ -60,7 +62,8 @@ export function SiteOpening({
     // The baseline goes on the border, so flat-bottomed letters (H, u, t)
     // meet it, plus a little more so nothing floats; round letters dip a
     // touch further into the white, where it does not show.
-    const drop = metrics.fontBoundingBoxDescent + size * LOGO_BLEED_EM;
+    const drop =
+      metrics.fontBoundingBoxDescent + size * LOGO_BLEED_EM - LOGO_RAISE_PX;
     if (Number.isFinite(inkLeft) && Number.isFinite(drop)) {
       logo.style.setProperty("--logo-ink-left", `${inkLeft / size}em`);
       logo.style.setProperty("--logo-drop", `${drop / size}em`);
