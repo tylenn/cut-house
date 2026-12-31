@@ -18,7 +18,8 @@ import {
  * Once-per-session opening on the home page, phones and desktop alike.
  *
  * A card covers the page: the opening clip (set in the Studio) inside a thin
- * white border, with the tagline revealed left to right over it and held.
+ * white border, with the tagline revealed left to right over it and held,
+ * and the logo in white where the site's own logo sits.
  * Then the whole card, tagline and all, slides up off the screen and the page
  * is simply there underneath.
  *
@@ -32,12 +33,6 @@ import {
 /** Where the opening clip, logo and lift play: tablets and desktops, not
  *  phones. Keep in sync with the phone rules in globals.css. */
 const CLIP_MEDIA = "(min-width: 768px)";
-
-/** How far the logo's baseline sits below the border's inner edge, in em
- *  (0: on it). */
-const LOGO_BLEED_EM = 0;
-/** Then lifted by this much, so the round C is not buried in the border. */
-const LOGO_RAISE_PX = 0.5;
 
 export function SiteOpening({
   tagline,
@@ -53,30 +48,38 @@ export function SiteOpening({
   const taglineRef = useRef<HTMLParagraphElement>(null);
   const logoRef = useRef<HTMLParagraphElement>(null);
 
-  // Sit the logo's letters on the border: measure, in this browser's own
-  // Helvetica, how far the ink starts from the text box's left edge and how
-  // far the baseline sits above its bottom. In em, so they hold at any
-  // screen size.
+  // Lay the card's white logo exactly over the site's own logo: same place,
+  // same type. As the card wipes up, its edge passes over the logo and the
+  // site's black one is simply there underneath.
   useLayoutEffect(() => {
     const logo = logoRef.current;
     if (!logo) return;
-    const context = document.createElement("canvas").getContext("2d");
-    if (!context) return;
-    const style = getComputedStyle(logo);
-    const size = parseFloat(style.fontSize);
-    if (!size) return;
-    context.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
-    context.letterSpacing = style.letterSpacing;
-    const metrics = context.measureText(logo.textContent ?? "");
-    const inkLeft = -metrics.actualBoundingBoxLeft;
-    // The baseline goes on the border's inner edge, so flat-bottomed letters
-    // (H, u, t) meet it and round ones (C, o, e) dip just into the white.
-    const drop =
-      metrics.fontBoundingBoxDescent + size * LOGO_BLEED_EM - LOGO_RAISE_PX;
-    if (Number.isFinite(inkLeft) && Number.isFinite(drop)) {
-      logo.style.setProperty("--logo-ink-left", `${inkLeft / size}em`);
-      logo.style.setProperty("--logo-drop", `${drop / size}em`);
-    }
+    const place = () => {
+      const brand = document.querySelector<HTMLElement>(
+        "[data-opening-brand] a",
+      );
+      if (!brand || !brand.offsetParent) return;
+      const rect = brand.getBoundingClientRect();
+      const style = getComputedStyle(brand);
+      Object.assign(logo.style, {
+        left: `${rect.left}px`,
+        top: `${rect.top}px`,
+        fontFamily: style.fontFamily,
+        fontSize: style.fontSize,
+        fontWeight: style.fontWeight,
+        letterSpacing: style.letterSpacing,
+        lineHeight: style.lineHeight,
+      });
+      // How far the card travels, so the logo can hold still against it.
+      logo.parentElement?.style.setProperty(
+        "--opening-card-height",
+        `${logo.parentElement.clientHeight}px`,
+      );
+    };
+    place();
+    window.addEventListener("resize", place);
+    void document.fonts?.ready.then(place);
+    return () => window.removeEventListener("resize", place);
   }, []);
 
   useLayoutEffect(() => {
@@ -160,7 +163,7 @@ export function SiteOpening({
         <p ref={taglineRef} className="site-opening-tagline">
           {tagline}
         </p>
-        {/* The logo, large and still in the card's bottom-left corner. */}
+        {/* The logo, white over the film, where the site's own logo sits. */}
         <p ref={logoRef} className="site-opening-logo" aria-hidden>
           {name}
         </p>
