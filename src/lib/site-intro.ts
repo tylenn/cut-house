@@ -52,19 +52,19 @@ export function getSiteIntroDoneAtMs(): number {
 /** Phones: a slower left-to-right reveal — keep in sync with globals.css. */
 export const SITE_INTRO_FADE_TAGLINE_IN_DURATION_MS = 3600;
 
-/** Phones: a short hold, so the tagline still starts fading at 4.5s — keep
- *  in sync with globals.css. */
-export const SITE_INTRO_FADE_TAGLINE_HOLD_MS = 500;
+/** Phones: a brief hold, so the tagline starts fading at 4.1s — keep in
+ *  sync with globals.css. */
+export const SITE_INTRO_FADE_TAGLINE_HOLD_MS = 100;
 
 /** Tagline fade-out to white, phones — keep in sync with globals.css. */
 export const SITE_INTRO_TAGLINE_OUT_DURATION_MS = 1000;
 
 /** Full-white beat after the tagline is gone, phones. */
-export const SITE_INTRO_WHITE_HOLD_MS = 480;
+export const SITE_INTRO_WHITE_HOLD_MS = 300;
 
 /** Staged page fade, phones — keep in sync with globals.css. */
-export const SITE_INTRO_OPENING_GRID_DURATION_MS = 2400;
-export const SITE_INTRO_OPENING_CHROME_DURATION_MS = 1800;
+export const SITE_INTRO_OPENING_GRID_DURATION_MS = 1800;
+export const SITE_INTRO_OPENING_CHROME_DURATION_MS = 1350;
 export const SITE_INTRO_OPENING_STAGGER_GRID_MS = 90;
 export const SITE_INTRO_OPENING_STAGGER_CHROME_MS = 180;
 export const SITE_INTRO_OPENING_CHROME_STEP_MS = 35;

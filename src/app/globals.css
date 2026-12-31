@@ -108,8 +108,8 @@
   --delay-opening-tagline-in: 400ms;
   /* Left-to-right reveal. */
   --duration-opening-tagline-in: 3000ms;
-  /* Phones: the tagline fades out at 4.5s, after a 500ms hold. */
-  --delay-opening-tagline-out: 4500ms;
+  /* Phones: the tagline fades out at 4.1s, just after its reveal. */
+  --delay-opening-tagline-out: 4100ms;
   --duration-opening-tagline-out: 1000ms;
   /* The card sliding up off the screen, a moment after the page is put in
      place under it. */
@@ -862,10 +862,10 @@ html[data-site-intro="splash"] .site-chrome {
 @media (max-width: 767.98px) {
   :root {
     --duration-opening-tagline-in: 3600ms;
-    --duration-opening-grid: 2400ms;
-    --duration-opening-chrome: 1800ms;
-    --ease-opening: cubic-bezier(0.45, 0, 0.25, 1);
-    --ease-opening-chrome: cubic-bezier(0.45, 0, 0.25, 1);
+    --duration-opening-grid: 1800ms;
+    --duration-opening-chrome: 1350ms;
+    --ease-opening: cubic-bezier(0.3, 0, 0.2, 1);
+    --ease-opening-chrome: cubic-bezier(0.3, 0, 0.2, 1);
   }
 }
 
