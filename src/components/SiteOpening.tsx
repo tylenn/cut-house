@@ -22,8 +22,8 @@ import {
  * Then the whole card, tagline and all, slides up off the screen and the page
  * is simply there underneath.
  *
- * Phones keep the original opening instead: the tagline on plain white
- * (no clip, no logo), faded out, then the page fades in in stages.
+ * Phones fade instead: the tagline on plain white (no clip, no logo), then
+ * the white and the tagline fade out together as the page fades in.
  *
  * On tablets and desktops the clip It is fetched only when the opening runs, and shown only once it is
  * playing. A blocked autoplay (iPhone Low Power Mode) or a slow network

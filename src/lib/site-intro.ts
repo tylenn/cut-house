@@ -45,22 +45,17 @@ export function getSiteIntroDoneAtMs(): number {
   );
 }
 
-/* Phones keep the original fade instead of the lift: the tagline fades out
-   at the end of its hold, a beat of plain white, then the page fades in in
-   its staged order ("chrome"). */
+/* Phones fade instead of the lift: at the end of the tagline's hold, the
+   white card and the tagline fade out together as the page fades in, in its
+   staged order ("chrome"). */
 
 /** Phones: a slower left-to-right reveal — keep in sync with globals.css. */
 export const SITE_INTRO_FADE_TAGLINE_IN_DURATION_MS = 3600;
 
-/** Phones: a brief hold, so the tagline starts fading at 4.1s — keep in
- *  sync with globals.css. */
+/** Phones: a brief hold before the tagline and the white fade out together
+ *  over the page, at 4.1s. */
 export const SITE_INTRO_FADE_TAGLINE_HOLD_MS = 100;
 
-/** Tagline fade-out to white, phones — keep in sync with globals.css. */
-export const SITE_INTRO_TAGLINE_OUT_DURATION_MS = 1000;
-
-/** Full-white beat after the tagline is gone, phones. */
-export const SITE_INTRO_WHITE_HOLD_MS = 300;
 
 /** Staged page fade, phones — keep in sync with globals.css. */
 export const SITE_INTRO_OPENING_GRID_DURATION_MS = 1800;
@@ -72,14 +67,11 @@ export const SITE_INTRO_OPENING_CHROME_STEP_MS = 35;
 /** Max `--i` on rail/footer chrome during the intro (nav + meta + footer). */
 export const SITE_INTRO_OPENING_CHROME_ITEM_COUNT = 5;
 
-/** Phones: the page starts fading in once the tagline and white beat are
- *  done. */
+/** Phones: the page starts fading in, and the card and tagline out. */
 export const SITE_INTRO_FADE_PAGE_AT_MS =
   SITE_INTRO_TAGLINE_IN_DELAY_MS +
   SITE_INTRO_FADE_TAGLINE_IN_DURATION_MS +
-  SITE_INTRO_FADE_TAGLINE_HOLD_MS +
-  SITE_INTRO_TAGLINE_OUT_DURATION_MS +
-  SITE_INTRO_WHITE_HOLD_MS;
+  SITE_INTRO_FADE_TAGLINE_HOLD_MS;
 
 /** Phones: drop the intro attributes once the staged fade has finished. */
 export function getSiteIntroFadeDoneAtMs(): number {

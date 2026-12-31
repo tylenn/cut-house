@@ -108,9 +108,6 @@
   --delay-opening-tagline-in: 400ms;
   /* Left-to-right reveal. */
   --duration-opening-tagline-in: 3000ms;
-  /* Phones: the tagline fades out at 4.1s, just after its reveal. */
-  --delay-opening-tagline-out: 4100ms;
-  --duration-opening-tagline-out: 1000ms;
   /* The card sliding up off the screen, a moment after the page is put in
      place under it. */
   --delay-opening-lift: 300ms;
@@ -869,27 +866,11 @@ html[data-site-intro="splash"] .site-chrome {
   }
 }
 
-/* Phones: just the plain white card and the tagline; no clip, no logo. The
-   tagline fades out at the end of its hold, as the original opening did, and
-   the page then fades in under it ("chrome" phase) instead of the lift. */
+/* Phones: just the plain white card and the tagline; no clip, no logo. */
 @media (max-width: 767.98px) {
   .site-opening-clip,
   .site-opening-logo {
     display: none;
-  }
-
-  html[data-site-intro="splash"] .site-opening-tagline {
-    animation:
-      site-splash-tagline-in var(--duration-opening-tagline-in)
-        var(--ease-in-out-firm) var(--delay-opening-tagline-in) both,
-      site-splash-tagline-out var(--duration-opening-tagline-out)
-        var(--ease-reveal) var(--delay-opening-tagline-out) forwards;
-  }
-}
-
-@keyframes site-splash-tagline-out {
-  to {
-    opacity: 0;
   }
 }
 
@@ -918,6 +899,21 @@ html[data-site-intro="lift"] .site-opening-tagline {
 
 html[data-site-intro="splash"] .site-opening-menu-toggle {
   visibility: hidden;
+}
+
+/* Phones, instead of the lift: as the page starts fading in ("chrome"), the
+   card's white and the tagline fade out together over it, on the same curve
+   and over the same time. */
+@media (max-width: 767.98px) {
+  html[data-site-intro="chrome"] .site-opening-backdrop {
+    display: block;
+    animation: site-opening-fade var(--duration-opening-grid)
+      var(--ease-opening) both;
+  }
+
+  html[data-site-intro="chrome"] .site-opening-tagline {
+    display: block;
+  }
 }
 
 /* ---------------------------------------------------------------------------
