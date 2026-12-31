@@ -99,6 +99,7 @@
   --ease-opening: cubic-bezier(0.17, 1, 0.28, 1);
   --duration-opening-grid: 1300ms;
   --duration-opening-chrome: 950ms;
+  --ease-opening-chrome: var(--ease-reveal);
   --stagger-opening-grid-at: 90ms;
   --stagger-opening-chrome-at: 180ms;
   --stagger-opening-chrome-step: 35ms;
@@ -331,7 +332,8 @@
 
   /* Beat 1 — Cut House */
   html[data-site-intro="chrome"] .site-opening-brand {
-    animation: reveal-in var(--duration-opening-chrome) var(--ease-reveal) both;
+    animation: reveal-in var(--duration-opening-chrome) var(--ease-opening-chrome)
+      both;
   }
 
   /* Beat 2 — grid */
@@ -349,7 +351,8 @@
     ),
   html[data-site-intro="chrome"] .site-chrome-footer,
   html[data-site-intro="chrome"] .site-opening-menu-toggle {
-    animation: reveal-in var(--duration-opening-chrome) var(--ease-reveal) both;
+    animation: reveal-in var(--duration-opening-chrome) var(--ease-opening-chrome)
+      both;
     animation-delay: calc(
       var(--stagger-opening-chrome-at) + var(--i, 0) * var(--stagger-opening-chrome-step)
     );
@@ -851,6 +854,30 @@ html[data-site-intro="splash"] .site-chrome {
   opacity: 1;
 }
 
+/* Phones: a slower reveal, and a soft, even fade into the site, rather than
+   the quick-start curve desktop uses. Keep in sync with lib/site-intro.ts. */
+@media (max-width: 767.98px) {
+  :root {
+    --duration-opening-tagline-in: 3600ms;
+    /* The tagline fades out at 4.1s, just after its reveal; the page fades
+       in right after. */
+    --delay-opening-tagline-out: 4100ms;
+    --duration-opening-tagline-out: 700ms;
+    --duration-opening-grid: 1800ms;
+    --duration-opening-chrome: 1350ms;
+    --ease-opening: cubic-bezier(0.3, 0, 0.2, 1);
+    --ease-opening-chrome: cubic-bezier(0.3, 0, 0.2, 1);
+  }
+}
+
+/* Phones: just the plain white card and the tagline; no clip, no logo. */
+@media (max-width: 767.98px) {
+  .site-opening-clip,
+  .site-opening-logo {
+    display: none;
+  }
+}
+
 .site-opening-tagline[data-on-clip] {
   color: var(--color-page);
 }
@@ -876,6 +903,25 @@ html[data-site-intro="lift"] .site-opening-tagline {
 
 html[data-site-intro="splash"] .site-opening-menu-toggle {
   visibility: hidden;
+}
+
+/* Phones, instead of the lift: the tagline fades out on the white, and right
+   after, as the page starts fading in ("chrome"), the white fades out over
+   it on the same curve and over the same time. */
+@media (max-width: 767.98px) {
+  html[data-site-intro="splash"] .site-opening-tagline {
+    animation:
+      site-splash-tagline-in var(--duration-opening-tagline-in)
+        var(--ease-in-out-firm) var(--delay-opening-tagline-in) both,
+      site-opening-fade var(--duration-opening-tagline-out) var(--ease-opening)
+        var(--delay-opening-tagline-out) forwards;
+  }
+
+  html[data-site-intro="chrome"] .site-opening-backdrop {
+    display: block;
+    animation: site-opening-fade var(--duration-opening-grid)
+      var(--ease-opening) both;
+  }
 }
 
 /* ---------------------------------------------------------------------------

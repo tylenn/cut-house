@@ -4,9 +4,11 @@ import { usePathname } from "next/navigation";
 import { useEffect, useLayoutEffect, useRef } from "react";
 
 import {
+  SITE_INTRO_FADE_PAGE_AT_MS,
   SITE_INTRO_PAGE_AT_MS,
   clearSiteIntro,
   getSiteIntroDoneAtMs,
+  getSiteIntroFadeDoneAtMs,
   hasSiteIntroPlayed,
   markSiteIntroPlayed,
   setSiteIntroPhase,
@@ -20,10 +22,17 @@ import {
  * Then the whole card, tagline and all, slides up off the screen and the page
  * is simply there underneath.
  *
- * The clip is fetched only when the opening runs, and shown only once it is
+ * Phones fade instead: the tagline on plain white (no clip, no logo) fades
+ * out, then right after the white fades out as the page fades in.
+ *
+ * On tablets and desktops the clip It is fetched only when the opening runs, and shown only once it is
  * playing. A blocked autoplay (iPhone Low Power Mode) or a slow network
  * leaves a plain white card with dark type, which lifts the same way.
  */
+/** Where the opening clip, logo and lift play: tablets and desktops, not
+ *  phones. Keep in sync with the phone rules in globals.css. */
+const CLIP_MEDIA = "(min-width: 768px)";
+
 /** How far the logo's baseline sits below the border's inner edge, in em
  *  (0: on it). */
 const LOGO_BLEED_EM = 0;
@@ -92,7 +101,9 @@ export function SiteOpening({
 
     if (!document.documentElement.dataset.siteIntro) return;
 
-    const clip = clipRef.current;
+    // Phones get the original fade on plain white: no clip is fetched there.
+    const phone = !window.matchMedia(CLIP_MEDIA).matches;
+    const clip = phone ? null : clipRef.current;
     const onPlaying = () => {
       if (!clip) return;
       clip.dataset.state = "ready";
@@ -107,17 +118,19 @@ export function SiteOpening({
       void clip.play().catch(() => {});
     }
 
-    // The page is put in place, still covered; the card lifts off it a
-    // moment later (see .site-opening-backdrop in globals.css).
-    const toPage = window.setTimeout(() => {
-      setSiteIntroPhase("lift");
-    }, SITE_INTRO_PAGE_AT_MS);
+    // Desktop: the page is put in place, still covered, and the card lifts
+    // off it a moment later (see .site-opening-backdrop in globals.css).
+    // Phones: once the tagline has faded, the page fades in in stages.
+    const toPage = window.setTimeout(
+      () => setSiteIntroPhase(phone ? "chrome" : "lift"),
+      phone ? SITE_INTRO_FADE_PAGE_AT_MS : SITE_INTRO_PAGE_AT_MS,
+    );
 
     const done = window.setTimeout(() => {
       clip?.pause();
       clearSiteIntro();
       markSiteIntroPlayed();
-    }, getSiteIntroDoneAtMs());
+    }, phone ? getSiteIntroFadeDoneAtMs() : getSiteIntroDoneAtMs());
 
     return () => {
       clip?.removeEventListener("playing", onPlaying);
