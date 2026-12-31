@@ -49,9 +49,12 @@ export function getSiteIntroDoneAtMs(): number {
    at the end of its hold, a beat of plain white, then the page fades in in
    its staged order ("chrome"). */
 
-/** Phones: the tagline holds a shorter while, so it starts fading at 4.5s
- *  — keep in sync with globals.css. */
-export const SITE_INTRO_FADE_TAGLINE_HOLD_MS = 1100;
+/** Phones: a slower left-to-right reveal — keep in sync with globals.css. */
+export const SITE_INTRO_FADE_TAGLINE_IN_DURATION_MS = 3600;
+
+/** Phones: a short hold, so the tagline still starts fading at 4.5s — keep
+ *  in sync with globals.css. */
+export const SITE_INTRO_FADE_TAGLINE_HOLD_MS = 500;
 
 /** Tagline fade-out to white, phones — keep in sync with globals.css. */
 export const SITE_INTRO_TAGLINE_OUT_DURATION_MS = 1000;
@@ -60,8 +63,8 @@ export const SITE_INTRO_TAGLINE_OUT_DURATION_MS = 1000;
 export const SITE_INTRO_WHITE_HOLD_MS = 480;
 
 /** Staged page fade, phones — keep in sync with globals.css. */
-export const SITE_INTRO_OPENING_GRID_DURATION_MS = 1300;
-export const SITE_INTRO_OPENING_CHROME_DURATION_MS = 950;
+export const SITE_INTRO_OPENING_GRID_DURATION_MS = 2400;
+export const SITE_INTRO_OPENING_CHROME_DURATION_MS = 1800;
 export const SITE_INTRO_OPENING_STAGGER_GRID_MS = 90;
 export const SITE_INTRO_OPENING_STAGGER_CHROME_MS = 180;
 export const SITE_INTRO_OPENING_CHROME_STEP_MS = 35;
@@ -73,7 +76,7 @@ export const SITE_INTRO_OPENING_CHROME_ITEM_COUNT = 5;
  *  done. */
 export const SITE_INTRO_FADE_PAGE_AT_MS =
   SITE_INTRO_TAGLINE_IN_DELAY_MS +
-  SITE_INTRO_TAGLINE_IN_DURATION_MS +
+  SITE_INTRO_FADE_TAGLINE_IN_DURATION_MS +
   SITE_INTRO_FADE_TAGLINE_HOLD_MS +
   SITE_INTRO_TAGLINE_OUT_DURATION_MS +
   SITE_INTRO_WHITE_HOLD_MS;
