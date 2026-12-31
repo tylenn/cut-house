@@ -859,6 +859,10 @@ html[data-site-intro="splash"] .site-chrome {
 @media (max-width: 767.98px) {
   :root {
     --duration-opening-tagline-in: 3600ms;
+    /* The tagline fades out at 4.1s, just after its reveal; the page fades
+       in right after. */
+    --delay-opening-tagline-out: 4100ms;
+    --duration-opening-tagline-out: 700ms;
     --duration-opening-grid: 1800ms;
     --duration-opening-chrome: 1350ms;
     --ease-opening: cubic-bezier(0.3, 0, 0.2, 1);
@@ -901,18 +905,22 @@ html[data-site-intro="splash"] .site-opening-menu-toggle {
   visibility: hidden;
 }
 
-/* Phones, instead of the lift: as the page starts fading in ("chrome"), the
-   card's white and the tagline fade out together over it, on the same curve
-   and over the same time. */
+/* Phones, instead of the lift: the tagline fades out on the white, and right
+   after, as the page starts fading in ("chrome"), the white fades out over
+   it on the same curve and over the same time. */
 @media (max-width: 767.98px) {
+  html[data-site-intro="splash"] .site-opening-tagline {
+    animation:
+      site-splash-tagline-in var(--duration-opening-tagline-in)
+        var(--ease-in-out-firm) var(--delay-opening-tagline-in) both,
+      site-opening-fade var(--duration-opening-tagline-out) var(--ease-opening)
+        var(--delay-opening-tagline-out) forwards;
+  }
+
   html[data-site-intro="chrome"] .site-opening-backdrop {
     display: block;
     animation: site-opening-fade var(--duration-opening-grid)
       var(--ease-opening) both;
-  }
-
-  html[data-site-intro="chrome"] .site-opening-tagline {
-    display: block;
   }
 }
 
