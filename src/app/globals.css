@@ -143,6 +143,9 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     --spacing-edge: 1rem;
+    /* Where the browser shows a scrollbar: a plain grey thumb on a clear
+       track, without the track's thin border line. */
+    scrollbar-color: #c1c1c1 transparent;
   }
 
   @media (min-width: 768px) {

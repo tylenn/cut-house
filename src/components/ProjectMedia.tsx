@@ -3,6 +3,8 @@
 import Image from "next/image";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 
+import { SITE_INTRO_WARM_ATTR } from "@/lib/site-intro";
+
 type Props = {
   /** Static frame. Always rendered; the loop fades in on top once it arrives. */
   posterUrl: string;
@@ -125,15 +127,17 @@ export function ProjectMedia({
   );
 }
 
-/** True while the opening card covers the grid, lifting included: loops wait
- *  until it has gone, so they do not start loading during the slide. */
+/** True while the opening card covers the grid, until SiteOpening marks the
+ *  page warm a couple of seconds before the card lifts: loops then start
+ *  under the card, so they are already playing when it slides away. */
 function useSiteIntroSplash(): boolean {
   return useSyncExternalStore(subscribeSiteIntroSplash, getSiteIntroSplash, () => false);
 }
 
 function getSiteIntroSplash(): boolean {
-  const phase = document.documentElement.dataset.siteIntro;
-  return phase === "splash" || phase === "lift";
+  const root = document.documentElement;
+  const phase = root.dataset.siteIntro;
+  return (phase === "splash" || phase === "lift") && !root.hasAttribute(SITE_INTRO_WARM_ATTR);
 }
 
 function subscribeSiteIntroSplash(onStoreChange: () => void): () => void {
@@ -141,7 +145,7 @@ function subscribeSiteIntroSplash(onStoreChange: () => void): () => void {
   const observer = new MutationObserver(onStoreChange);
   observer.observe(root, {
     attributes: true,
-    attributeFilter: ["data-site-intro"],
+    attributeFilter: ["data-site-intro", SITE_INTRO_WARM_ATTR],
   });
   return () => observer.disconnect();
 }

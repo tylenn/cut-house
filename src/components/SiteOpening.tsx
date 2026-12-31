@@ -6,6 +6,8 @@ import { preconnect } from "react-dom";
 
 import {
   SITE_INTRO_FADE_PAGE_AT_MS,
+  SITE_INTRO_WARM_ATTR,
+  SITE_INTRO_WARM_LEAD_MS,
   SITE_INTRO_PAGE_AT_MS,
   clearSiteIntro,
   getSiteIntroDoneAtMs,
@@ -139,6 +141,14 @@ export function SiteOpening({
       phone ? SITE_INTRO_FADE_PAGE_AT_MS : SITE_INTRO_PAGE_AT_MS,
     );
 
+    // Desktop: let the grid's loops start under the card ahead of the lift.
+    const warm = phone
+      ? 0
+      : window.setTimeout(
+          () => document.documentElement.setAttribute(SITE_INTRO_WARM_ATTR, ""),
+          SITE_INTRO_PAGE_AT_MS - SITE_INTRO_WARM_LEAD_MS,
+        );
+
     const done = window.setTimeout(() => {
       clip?.pause();
       clearSiteIntro();
@@ -149,6 +159,7 @@ export function SiteOpening({
       clip?.removeEventListener("playing", onPlaying);
       clip?.pause();
       window.clearTimeout(toPage);
+      window.clearTimeout(warm);
       window.clearTimeout(done);
     };
   }, [pathname]);
