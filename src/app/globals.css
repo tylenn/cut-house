@@ -399,7 +399,7 @@ html[data-site-intro="lift"] .site-opening-backdrop {
    little; the values here are close for Helvetica on a Mac. */
 .site-opening-logo {
   --logo-ink-left: 0.05em;
-  --logo-drop: 0.25em;
+  --logo-drop: 0.22em;
   position: absolute;
   left: var(--spacing-opening-border);
   bottom: var(--spacing-opening-border);

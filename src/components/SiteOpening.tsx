@@ -24,10 +24,11 @@ import {
  * playing. A blocked autoplay (iPhone Low Power Mode) or a slow network
  * leaves a plain white card with dark type, which lifts the same way.
  */
-/** How far the logo's baseline sits below the border's inner edge, in em. */
-const LOGO_BLEED_EM = 0.03;
-/** Then lifted back by this much, so the round C is not buried. */
-const LOGO_RAISE_PX = 2.5;
+/** How far the logo's baseline sits below the border's inner edge, in em
+ *  (0: on it). */
+const LOGO_BLEED_EM = 0;
+/** Then lifted by this much, so the round C is not buried in the border. */
+const LOGO_RAISE_PX = 0.5;
 
 export function SiteOpening({
   tagline,
@@ -59,9 +60,8 @@ export function SiteOpening({
     context.letterSpacing = style.letterSpacing;
     const metrics = context.measureText(logo.textContent ?? "");
     const inkLeft = -metrics.actualBoundingBoxLeft;
-    // The baseline goes on the border, so flat-bottomed letters (H, u, t)
-    // meet it, plus a little more so nothing floats; round letters dip a
-    // touch further into the white, where it does not show.
+    // The baseline goes on the border's inner edge, so flat-bottomed letters
+    // (H, u, t) meet it and round ones (C, o, e) dip just into the white.
     const drop =
       metrics.fontBoundingBoxDescent + size * LOGO_BLEED_EM - LOGO_RAISE_PX;
     if (Number.isFinite(inkLeft) && Number.isFinite(drop)) {
