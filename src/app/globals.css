@@ -851,9 +851,10 @@ html[data-site-intro="splash"] .site-chrome {
   opacity: 1;
 }
 
-/* Phones: no clip, just the plain white card. */
+/* Phones: just the plain white card and the tagline; no clip, no logo. */
 @media (max-width: 767.98px) {
-  .site-opening-clip {
+  .site-opening-clip,
+  .site-opening-logo {
     display: none;
   }
 }
